@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebGIS 3D Klaten Selatan — Sistem Informasi Geospasial &amp; Pertanahan</title>
+    <title>WebGIS 3D Klaten Selatan — Spasial, Permukiman &amp; Kebutuhan Warga</title>
 
     <!-- Tipografi: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,9 +60,8 @@
             height: 100%;
         }
 
-        /* Kaca Gelap Modern */
         .glass {
-            background: rgba(13, 20, 36, 0.85);
+            background: rgba(13, 20, 36, 0.86);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(148, 163, 184, 0.16);
@@ -77,7 +76,6 @@
             box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.88);
         }
 
-        /* Scrollbar halus */
         .scroll-thin::-webkit-scrollbar {
             width: 5px;
             height: 5px;
@@ -94,7 +92,6 @@
             background: rgba(56, 189, 248, 0.65);
         }
 
-        /* Slider Range Bersih */
         input[type="range"].gis-range {
             -webkit-appearance: none;
             appearance: none;
@@ -122,9 +119,8 @@
             transform: scale(1.12);
         }
 
-        /* Popup MapLibre */
         .maplibregl-popup-content {
-            background: rgba(11, 18, 32, 0.95) !important;
+            background: rgba(11, 18, 32, 0.96) !important;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             color: #f1f5f9 !important;
@@ -133,8 +129,8 @@
             padding: 0 !important;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8) !important;
             font-family: 'Inter', sans-serif !important;
-            min-width: 245px;
-            max-width: 310px;
+            min-width: 250px;
+            max-width: 315px;
         }
         .maplibregl-popup-close-button {
             color: #94a3b8 !important;
@@ -147,10 +143,10 @@
             background: rgba(239, 68, 68, 0.25) !important;
         }
         .maplibregl-popup-tip {
-            border-top-color: rgba(11, 18, 32, 0.95) !important;
-            border-bottom-color: rgba(11, 18, 32, 0.95) !important;
-            border-left-color: rgba(11, 18, 32, 0.95) !important;
-            border-right-color: rgba(11, 18, 32, 0.95) !important;
+            border-top-color: rgba(11, 18, 32, 0.96) !important;
+            border-bottom-color: rgba(11, 18, 32, 0.96) !important;
+            border-left-color: rgba(11, 18, 32, 0.96) !important;
+            border-right-color: rgba(11, 18, 32, 0.96) !important;
         }
         .maplibregl-ctrl-group {
             background: rgba(13, 20, 36, 0.88) !important;
@@ -182,8 +178,7 @@
     <!-- 1. LAYAR PEMBUKA RINGKAS (TANPA FOTO EKSTERNAL)                       -->
     <!-- ===================================================================== -->
     <div id="splashScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-surface-950 via-surface-900 to-slate-950 transition-all duration-300">
-        <!-- Aksen gradien halus -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.14),transparent_55%)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.16),transparent_55%)] pointer-events-none"></div>
 
         <div class="relative z-10 w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 text-center">
             <div class="mx-auto w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 mb-4">
@@ -199,7 +194,7 @@
                 WebGIS 3D Klaten Selatan
             </h1>
             <p class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Sistem informasi geospasial 3 dimensi dengan 7 layer tematik: Batas Administrasi, Bangunan 3D, Jaringan Jalan, Tutupan Lahan, Sungai, Persil Bidang Tanah, dan Fasilitas Umum.
+                Visualisasi 3D terkalibrasi untuk rumah warga, tempat penting &amp; layanan publik, 10 desa/kelurahan, jalan, tutupan lahan, sungai, dan persil bidang tanah.
             </p>
 
             <button id="btnEnter3D" type="button" class="mt-6 w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 hover:from-cyan-400 hover:to-sky-500 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition flex items-center justify-center gap-2 cursor-pointer">
@@ -217,14 +212,14 @@
     <!-- ===================================================================== -->
     <!-- 3. TOP-LEFT: HEADER RINGKAS                                           -->
     <!-- ===================================================================== -->
-    <header class="fixed top-4 left-4 z-20 w-[calc(100vw-2rem)] sm:w-[310px] glass rounded-2xl p-3 flex items-center justify-between gap-2.5">
+    <header class="fixed top-4 left-4 z-20 w-[calc(100vw-2rem)] sm:w-[315px] glass rounded-2xl p-3 flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
                 <i data-lucide="layers-3" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
                 <div class="text-sm font-bold text-white truncate leading-tight">WebGIS 3D Klaten Selatan</div>
-                <div class="text-[11px] text-cyan-300/90 font-medium truncate">Kecamatan Klaten Selatan</div>
+                <div class="text-[11px] text-cyan-300/90 font-medium truncate">10 Desa/Kel &bull; Pusat -7.727, 110.608</div>
             </div>
         </div>
 
@@ -239,20 +234,24 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 4. TOP-RIGHT: TOOLBAR (LAYER, INSPECTOR & CARI, 3D & BASEMAP)       -->
+    <!-- 4. TOP-RIGHT: TOOLBAR UTAMA                                           -->
     <!-- ===================================================================== -->
-    <div class="fixed top-4 right-4 z-20 flex items-center gap-1.5 glass rounded-2xl p-1.5">
-        <button id="tabLayerBtn" type="button" class="px-3 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+    <div class="fixed top-4 right-4 z-20 flex items-center gap-1 glass rounded-2xl p-1.5">
+        <button id="tabNeedsBtn" type="button" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Kebutuhan Warga</span>
+        </button>
+        <button id="tabLayerBtn" type="button" class="px-2.5 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-300"></i>
             <span class="hidden sm:inline">Layer</span>
         </button>
-        <button id="tabInspectorBtn" type="button" class="px-3 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+        <button id="tabInspectorBtn" type="button" class="px-2.5 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
             <i data-lucide="search" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span class="hidden sm:inline">Inspector &amp; Cari</span>
+            <span class="hidden md:inline">Cari &amp; Desa</span>
         </button>
-        <button id="tabView3DBtn" type="button" class="px-3 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-300"></i>
-            <span class="hidden md:inline">3D &amp; Peta</span>
+        <button id="tabView3DBtn" type="button" class="px-2.5 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-purple-300"></i>
+            <span class="hidden lg:inline">3D &amp; Peta</span>
         </button>
         <button id="btnCloseDrawer" type="button" title="Tutup Panel" class="p-2 rounded-xl hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition cursor-pointer">
             <i data-lucide="panel-right-close" class="w-4 h-4"></i>
@@ -262,10 +261,46 @@
     <!-- ===================================================================== -->
     <!-- 5. PANEL DRAWER KANAN                                                 -->
     <!-- ===================================================================== -->
-    <aside id="rightDrawer" class="fixed top-16 right-4 z-20 w-[calc(100vw-2rem)] sm:w-[350px] max-h-[calc(100vh-8.5rem)] glass rounded-2xl flex flex-col overflow-hidden transition-all duration-200">
+    <aside id="rightDrawer" class="fixed top-16 right-4 z-20 w-[calc(100vw-2rem)] sm:w-[365px] max-h-[calc(100vh-8.5rem)] glass rounded-2xl flex flex-col overflow-hidden transition-all duration-200">
 
-        <!-- VIEW A: LAYER MANAGER (7 LAYER + OPASITAS + FILTER PERSIL) -->
-        <div id="viewLayers" class="flex flex-col min-h-0 flex-1 overflow-y-auto scroll-thin p-3.5 space-y-2.5">
+        <!-- VIEW 0: KEBUTUHAN WARGA / TEMPAT PENTING 3D -->
+        <div id="viewNeeds" class="flex flex-col min-h-0 flex-1 overflow-y-auto scroll-thin p-3.5 space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Kebutuhan Warga &bull; Tempat Penting 3D</span>
+                <span id="poiCountBadge" class="text-[10px] font-mono text-slate-400">12 Lokasi</span>
+            </div>
+
+            <!-- Filter Kategori Kebutuhan Warga -->
+            <div id="needsFilterBar" class="flex flex-wrap gap-1.5">
+                <button type="button" data-need-cat="ALL" class="need-cat-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-semibold cursor-pointer">Semua</button>
+                <button type="button" data-need-cat="Kesehatan" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 text-[11px] font-medium cursor-pointer">Kesehatan</button>
+                <button type="button" data-need-cat="Pemerintahan & Layanan" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-violet-400/50 text-[11px] font-medium cursor-pointer">Pemerintahan</button>
+                <button type="button" data-need-cat="Transportasi" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-amber-400/50 text-[11px] font-medium cursor-pointer">Transportasi</button>
+                <button type="button" data-need-cat="Pendidikan" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-emerald-400/50 text-[11px] font-medium cursor-pointer">Pendidikan</button>
+                <button type="button" data-need-cat="Ekonomi & Pasar" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-pink-400/50 text-[11px] font-medium cursor-pointer">Ekonomi &amp; Pasar</button>
+                <button type="button" data-need-cat="Sosial & Ibadah" class="need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-rose-400/50 text-[11px] font-medium cursor-pointer">Sosial &amp; Ibadah</button>
+            </div>
+
+            <!-- Daftar Tempat Penting 3D -->
+            <div id="needsList" class="space-y-2"></div>
+
+            <!-- Kartu Detail Terpilih -->
+            <div class="p-3 rounded-2xl bg-surface-950/85 border border-slate-800">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Detail Lokasi &amp; Layanan
+                    </span>
+                    <span id="needDetailBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">Pilih Lokasi</span>
+                </div>
+                <div id="needDetailBox" class="text-xs text-slate-400 leading-relaxed">
+                    Klik salah satu tempat penting di daftar atas atau klik langsung bangunan/penanda 3D di peta untuk melihat alamat/desa, jenis &amp; jam layanan, serta menerbangkan kamera 3D.
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: LAYER MANAGER (7 LAYER + OPASITAS + FILTER PERSIL) -->
+        <div id="viewLayers" class="hidden flex-col min-h-0 flex-1 overflow-y-auto scroll-thin p-3.5 space-y-2">
             <div class="flex items-center justify-between px-1">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">7 Layer Spasial 3D</span>
                 <button id="btnToggleAll" type="button" class="text-[11px] font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer">
@@ -273,45 +308,61 @@
                 </button>
             </div>
 
-            <!-- 1. Batas Administrasi -->
+            <!-- Layer 1: Batas Administrasi -->
             <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
                         <input type="checkbox" checked data-layer-toggle="admin" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
                         <span class="w-3.5 h-0.5 border-t-2 border-dashed border-cyan-400 shrink-0"></span>
-                        <span class="truncate">1. Batas Administrasi</span>
+                        <span class="truncate">1. Batas Administrasi (10 Desa)</span>
                     </label>
-                    <span class="text-[10px] font-mono text-slate-400" data-op-label="admin">90%</span>
+                    <span class="text-[10px] font-mono text-slate-400" data-op-label="admin">95%</span>
                 </div>
                 <div class="flex items-center gap-2 pl-5">
                     <span class="text-[10px] text-slate-500">Opasitas</span>
-                    <input type="range" min="10" max="100" value="90" data-layer-op="admin" class="gis-range layer-op flex-1">
+                    <input type="range" min="10" max="100" value="95" data-layer-op="admin" class="gis-range layer-op flex-1">
                 </div>
             </div>
 
-            <!-- 2. Bangunan 3D -->
-            <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
+            <!-- Layer 2: Rumah & Permukiman 3D -->
+            <div class="p-2.5 rounded-xl bg-surface-850/80 border border-orange-500/30 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
-                        <input type="checkbox" checked data-layer-toggle="buildings" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
-                        <span class="w-3.5 h-3 rounded-sm bg-gradient-to-tr from-sky-500 to-amber-400 shrink-0"></span>
-                        <span class="truncate">2. Bangunan 3D</span>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-orange-200 cursor-pointer truncate">
+                        <input type="checkbox" checked data-layer-toggle="residential" class="layer-chk rounded border-slate-600 bg-surface-950 text-orange-400 cursor-pointer">
+                        <span class="w-3.5 h-3 rounded-sm bg-gradient-to-tr from-orange-600 to-amber-300 shrink-0"></span>
+                        <span class="truncate">2. Rumah &amp; Permukiman 3D</span>
                     </label>
-                    <span class="text-[10px] font-mono text-slate-400" data-op-label="buildings">88%</span>
+                    <span class="text-[10px] font-mono text-slate-400" data-op-label="residential">92%</span>
                 </div>
                 <div class="flex items-center gap-2 pl-5">
                     <span class="text-[10px] text-slate-500">Opasitas</span>
-                    <input type="range" min="15" max="100" value="88" data-layer-op="buildings" class="gis-range layer-op flex-1">
+                    <input type="range" min="15" max="100" value="92" data-layer-op="residential" class="gis-range layer-op flex-1">
                 </div>
             </div>
 
-            <!-- 3. Jaringan Jalan -->
+            <!-- Layer 3: Tempat Penting & Layanan 3D -->
+            <div class="p-2.5 rounded-xl bg-surface-850/80 border border-cyan-500/35 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                    <label class="flex items-center gap-2 text-xs font-semibold text-cyan-200 cursor-pointer truncate">
+                        <input type="checkbox" checked data-layer-toggle="landmarks" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
+                        <span class="w-3.5 h-3 rounded-sm bg-gradient-to-tr from-cyan-500 via-violet-500 to-rose-500 shrink-0"></span>
+                        <span class="truncate">3. Tempat Penting &amp; Layanan 3D</span>
+                    </label>
+                    <span class="text-[10px] font-mono text-slate-400" data-op-label="landmarks">96%</span>
+                </div>
+                <div class="flex items-center gap-2 pl-5">
+                    <span class="text-[10px] text-slate-500">Opasitas</span>
+                    <input type="range" min="15" max="100" value="96" data-layer-op="landmarks" class="gis-range layer-op flex-1">
+                </div>
+            </div>
+
+            <!-- Layer 4: Jaringan Jalan -->
             <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
                         <input type="checkbox" checked data-layer-toggle="roads" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
                         <span class="w-3.5 h-1 rounded-full bg-amber-400 shrink-0"></span>
-                        <span class="truncate">3. Jaringan Jalan</span>
+                        <span class="truncate">4. Jaringan Jalan</span>
                     </label>
                     <span class="text-[10px] font-mono text-slate-400" data-op-label="roads">95%</span>
                 </div>
@@ -321,29 +372,29 @@
                 </div>
             </div>
 
-            <!-- 4. Tutupan Lahan -->
+            <!-- Layer 5: Tutupan Lahan -->
             <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
                         <input type="checkbox" checked data-layer-toggle="landcover" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
                         <span class="w-3.5 h-3 rounded-sm bg-emerald-500/80 shrink-0"></span>
-                        <span class="truncate">4. Tutupan Lahan</span>
+                        <span class="truncate">5. Tutupan Lahan</span>
                     </label>
-                    <span class="text-[10px] font-mono text-slate-400" data-op-label="landcover">42%</span>
+                    <span class="text-[10px] font-mono text-slate-400" data-op-label="landcover">36%</span>
                 </div>
                 <div class="flex items-center gap-2 pl-5">
                     <span class="text-[10px] text-slate-500">Opasitas</span>
-                    <input type="range" min="10" max="100" value="42" data-layer-op="landcover" class="gis-range layer-op flex-1">
+                    <input type="range" min="10" max="100" value="36" data-layer-op="landcover" class="gis-range layer-op flex-1">
                 </div>
             </div>
 
-            <!-- 5. Sungai -->
+            <!-- Layer 6: Sungai -->
             <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
                         <input type="checkbox" checked data-layer-toggle="rivers" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
                         <span class="w-3.5 h-1 rounded-full bg-sky-400 shrink-0"></span>
-                        <span class="truncate">5. Sungai &amp; Irigasi</span>
+                        <span class="truncate">6. Sungai &amp; Irigasi</span>
                     </label>
                     <span class="text-[10px] font-mono text-slate-400" data-op-label="rivers">95%</span>
                 </div>
@@ -353,13 +404,13 @@
                 </div>
             </div>
 
-            <!-- 6. Persil Bidang Tanah + Filter LSD/LP2B -->
+            <!-- Layer 7: Persil Bidang Tanah -->
             <div class="p-2.5 rounded-xl bg-surface-850/80 border border-amber-500/30 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <label class="flex items-center gap-2 text-xs font-semibold text-amber-200 cursor-pointer truncate">
                         <input type="checkbox" checked data-layer-toggle="parcels" class="layer-chk rounded border-slate-600 bg-surface-950 text-amber-400 cursor-pointer">
                         <span class="w-3.5 h-3 rounded-sm border-2 border-amber-400 bg-amber-400/20 shrink-0"></span>
-                        <span class="truncate">6. Persil Bidang Tanah</span>
+                        <span class="truncate">7. Persil Bidang Tanah</span>
                     </label>
                     <span class="text-[10px] font-mono text-slate-400" data-op-label="parcels">85%</span>
                 </div>
@@ -373,48 +424,16 @@
                     <button type="button" data-parcel-filter="NON_LSD" class="parcel-filter-btn py-1 px-1.5 rounded-lg bg-surface-900 border border-slate-700 text-slate-300 hover:border-cyan-400/50 text-[10px] font-medium cursor-pointer">Non-LSD</button>
                 </div>
             </div>
-
-            <!-- 7. Fasilitas Umum -->
-            <div class="p-2.5 rounded-xl bg-surface-850/80 border border-slate-800 space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-100 cursor-pointer truncate">
-                        <input type="checkbox" checked data-layer-toggle="poi" class="layer-chk rounded border-slate-600 bg-surface-950 text-cyan-400 cursor-pointer">
-                        <span class="w-3 h-3 rounded-full bg-rose-500 ring-2 ring-rose-500/35 shrink-0"></span>
-                        <span class="truncate">7. Fasilitas Umum</span>
-                    </label>
-                    <span class="text-[10px] font-mono text-slate-400" data-op-label="poi">100%</span>
-                </div>
-                <div class="flex items-center gap-2 pl-5">
-                    <span class="text-[10px] text-slate-500">Opasitas</span>
-                    <input type="range" min="15" max="100" value="100" data-layer-op="poi" class="gis-range layer-op flex-1">
-                </div>
-            </div>
-
-            <!-- Ringkasan Statistik -->
-            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-                <div class="p-2 rounded-xl bg-surface-950/75 border border-slate-800/90">
-                    <div class="text-[10px] text-slate-400">Wilayah</div>
-                    <div class="text-xs font-bold text-cyan-300">10 Desa/Kel</div>
-                </div>
-                <div class="p-2 rounded-xl bg-surface-950/75 border border-slate-800/90">
-                    <div class="text-[10px] text-slate-400">Luas Area</div>
-                    <div class="text-xs font-bold text-emerald-300">14,43 km&sup2;</div>
-                </div>
-                <div class="p-2 rounded-xl bg-surface-950/75 border border-slate-800/90">
-                    <div class="text-[10px] text-slate-400">Persil Tampil</div>
-                    <div id="visibleParcelCount" class="text-xs font-bold text-amber-300">24 Bidang</div>
-                </div>
-            </div>
         </div>
 
-        <!-- VIEW B: INSPECTOR DETAIL & PENCARIAN -->
+        <!-- VIEW 2: PENCARIAN & 10 DESA/KELURAHAN -->
         <div id="viewInspector" class="hidden flex-col min-h-0 flex-1 overflow-y-auto scroll-thin p-3.5 space-y-3">
             <div>
                 <label for="searchBox" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                    Cari NIB, Desa/Kelurahan, atau Fasilitas
+                    Cari NIB, Desa/Kelurahan, Rumah, atau Tempat Penting
                 </label>
                 <div class="relative">
-                    <input id="searchBox" type="text" placeholder="Contoh: 00412, Gayamprit, RSUP, Terminal..." class="w-full bg-surface-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                    <input id="searchBox" type="text" placeholder="Contoh: Gayamprit, Trunuh, Merbung, Sumberejo, NIB..." class="w-full bg-surface-950/90 border border-slate-700/80 focus:border-cyan-400 rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 outline-none">
                     <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer">
                         <i data-lucide="x" class="w-3.5 h-3.5"></i>
                     </button>
@@ -422,43 +441,32 @@
                 <div id="searchResults" class="hidden mt-1.5 max-h-40 overflow-y-auto scroll-thin rounded-xl bg-surface-950/95 border border-slate-800 divide-y divide-slate-800/80 text-xs"></div>
             </div>
 
+            <!-- 10 Desa/Kelurahan Terkalibrasi -->
             <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Navigasi Cepat Lokasi</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-poi-focus="RSUP dr. Soeradji Tirtonegoro Klaten" class="poi-jump p-2 rounded-xl bg-surface-850/80 hover:bg-surface-800 border border-slate-800 text-left text-[11px] text-slate-200 truncate cursor-pointer">
-                        RSUP Soeradji
-                    </button>
-                    <button type="button" data-poi-focus="Terminal Ir. Soekarno Klaten" class="poi-jump p-2 rounded-xl bg-surface-850/80 hover:bg-surface-800 border border-slate-800 text-left text-[11px] text-slate-200 truncate cursor-pointer">
-                        Terminal Soekarno
-                    </button>
-                    <button type="button" data-poi-focus="Kantor Kecamatan Klaten Selatan" class="poi-jump p-2 rounded-xl bg-surface-850/80 hover:bg-surface-800 border border-slate-800 text-left text-[11px] text-slate-200 truncate cursor-pointer">
-                        Kantor Kecamatan
-                    </button>
-                    <button type="button" data-poi-focus="Pasar Gayamprit" class="poi-jump p-2 rounded-xl bg-surface-850/80 hover:bg-surface-800 border border-slate-800 text-left text-[11px] text-slate-200 truncate cursor-pointer">
-                        Pasar Gayamprit
-                    </button>
-                </div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1.5">10 Desa / Kelurahan Terkalibrasi</div>
+                <div id="villageGrid" class="grid grid-cols-2 gap-1.5"></div>
             </div>
 
+            <!-- Inspector Atribut Umum -->
             <div class="p-3 rounded-2xl bg-surface-950/80 border border-slate-800">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                         <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                         Inspector Objek
                     </span>
                     <span id="inspectorBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">Siap</span>
                 </div>
                 <div id="inspectorContent" class="text-xs text-slate-400 leading-relaxed">
-                    Klik pada <span class="text-amber-300 font-medium">Persil Bidang Tanah</span>, <span class="text-cyan-300 font-medium">Bangunan 3D</span>, atau <span class="text-rose-300 font-medium">Fasilitas Umum</span> di peta untuk melihat detail atribut dan memfokuskan kamera.
+                    Klik pada <span class="text-orange-300 font-medium">Rumah 3D</span>, <span class="text-cyan-300 font-medium">Tempat Penting 3D</span>, <span class="text-amber-300 font-medium">Persil Bidang Tanah</span>, atau pilih salah satu desa di atas.
                 </div>
             </div>
         </div>
 
-        <!-- VIEW C: KONTROL 3D & BASEMAP -->
+        <!-- VIEW 3: KONTROL 3D & BASEMAP -->
         <div id="view3D" class="hidden flex-col min-h-0 flex-1 overflow-y-auto scroll-thin p-3.5 space-y-3.5">
             <div class="p-3 rounded-xl bg-surface-850/80 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kamera 3D</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kamera &amp; Ekstrusi 3D</span>
                     <button id="btnOrbit3D" type="button" class="px-2.5 py-1 rounded-lg bg-surface-900 hover:bg-cyan-500/20 border border-slate-700 text-[11px] font-semibold text-cyan-300 flex items-center gap-1 cursor-pointer">
                         <i data-lucide="refresh-cw" id="orbitIcon" class="w-3 h-3"></i>
                         <span>Orbit</span>
@@ -468,39 +476,39 @@
                 <div>
                     <div class="flex justify-between text-[11px] mb-1">
                         <span class="text-slate-400">Kemiringan (Pitch)</span>
-                        <span id="lblPitch" class="font-mono text-cyan-300 font-semibold">56&deg;</span>
+                        <span id="lblPitch" class="font-mono text-cyan-300 font-semibold">58&deg;</span>
                     </div>
-                    <input id="sliderPitch" type="range" min="0" max="75" value="56" class="gis-range w-full">
+                    <input id="sliderPitch" type="range" min="0" max="75" value="58" class="gis-range w-full">
                 </div>
 
                 <div>
                     <div class="flex justify-between text-[11px] mb-1">
                         <span class="text-slate-400">Sudut Putar (Bearing)</span>
-                        <span id="lblBearing" class="font-mono text-amber-300 font-semibold">-16&deg;</span>
+                        <span id="lblBearing" class="font-mono text-amber-300 font-semibold">-10&deg;</span>
                     </div>
-                    <input id="sliderBearing" type="range" min="-180" max="180" value="-16" class="gis-range w-full">
+                    <input id="sliderBearing" type="range" min="-180" max="180" value="-10" class="gis-range w-full">
                 </div>
 
                 <div>
                     <div class="flex justify-between text-[11px] mb-1">
                         <span class="text-slate-400">Skala Tinggi Bangunan 3D</span>
-                        <span id="lblHeightScale" class="font-mono text-emerald-300 font-semibold">1.0x</span>
+                        <span id="lblHeightScale" class="font-mono text-emerald-300 font-semibold">1.4x</span>
                     </div>
-                    <input id="sliderHeightScale" type="range" min="0.4" max="2.5" step="0.1" value="1.0" class="gis-range w-full">
+                    <input id="sliderHeightScale" type="range" min="0.8" max="2.8" step="0.1" value="1.4" class="gis-range w-full">
                 </div>
             </div>
 
             <div class="space-y-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block px-1">Basemap Peta</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block px-1">Basemap Peta / Citra</span>
                 <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" data-basemap="dark" class="basemap-btn py-2 px-2 rounded-xl bg-cyan-500/20 border border-cyan-500/45 text-cyan-200 text-xs font-semibold cursor-pointer">
-                        Gelap
-                    </button>
-                    <button type="button" data-basemap="satellite" class="basemap-btn py-2 px-2 rounded-xl bg-surface-850/80 border border-slate-800 text-slate-300 hover:bg-surface-800 text-xs font-medium cursor-pointer">
+                    <button type="button" data-basemap="satellite" class="basemap-btn py-2 px-2 rounded-xl bg-cyan-500/20 border border-cyan-500/45 text-cyan-200 text-xs font-semibold cursor-pointer">
                         Satelit
                     </button>
-                    <button type="button" data-basemap="voyager" class="basemap-btn py-2 px-2 rounded-xl bg-surface-850/80 border border-slate-800 text-slate-300 hover:bg-surface-800 text-xs font-medium cursor-pointer">
-                        Vektor
+                    <button type="button" data-basemap="dark" class="basemap-btn py-2 px-2 rounded-xl bg-surface-850/80 border border-slate-800 text-slate-300 hover:bg-surface-800 text-xs font-medium cursor-pointer">
+                        Gelap
+                    </button>
+                    <button type="button" data-basemap="osm" class="basemap-btn py-2 px-2 rounded-xl bg-surface-850/80 border border-slate-800 text-slate-300 hover:bg-surface-800 text-xs font-medium cursor-pointer">
+                        Peta Jalan
                     </button>
                 </div>
             </div>
@@ -511,20 +519,24 @@
     <!-- 6. BOTTOM-LEFT: KOORDINAT, TELEMETRI & LEGENDA RINGKAS              -->
     <!-- ===================================================================== -->
     <div class="fixed bottom-3 left-4 z-20 flex flex-col gap-2 max-w-[calc(100vw-2rem)]">
-        <div id="legendBox" class="hidden glass rounded-2xl p-3 w-72 text-[11px] space-y-2">
+        <div id="legendBox" class="hidden glass rounded-2xl p-3 w-80 text-[11px] space-y-2">
             <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-                <span class="font-bold uppercase tracking-wider text-slate-300 text-[10px]">Legenda Peta</span>
+                <span class="font-bold uppercase tracking-wider text-slate-300 text-[10px]">Legenda 3D &amp; Spasial</span>
                 <button id="btnHideLegend" type="button" class="text-slate-400 hover:text-white cursor-pointer">
                     <i data-lucide="x" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
             <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-slate-300">
-                <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-cyan-400"></span><span>Batas Admin</span></div>
-                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-cyan-500/80"></span><span>Bangunan 3D</span></div>
-                <div class="flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-amber-400"></span><span>Jalan Utama</span></div>
-                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-emerald-600/80"></span><span>Sawah / LSD</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-cyan-400"></span><span>Batas 10 Desa</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-orange-400"></span><span>Rumah &amp; Permukiman 3D</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-cyan-400"></span><span>Kesehatan 3D</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-violet-500"></span><span>Pemerintahan 3D</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-amber-400"></span><span>Transportasi / Jalan</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-emerald-500"></span><span>Pendidikan / Sawah</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-pink-500"></span><span>Ekonomi &amp; Pasar 3D</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-rose-500"></span><span>Sosial &amp; Ibadah 3D</span></div>
                 <div class="flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-sky-400"></span><span>Sungai / Irigasi</span></div>
-                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm border border-amber-400 bg-amber-400/20"></span><span>Persil Tanah</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm border border-amber-400 bg-amber-400/20"></span><span>Persil Bidang Tanah</span></div>
             </div>
         </div>
 
@@ -535,12 +547,12 @@
             </button>
             <div class="flex items-center gap-1">
                 <i data-lucide="crosshair" class="w-3.5 h-3.5 text-cyan-400"></i>
-                <span id="hudCoords">-7.72200&deg;, 110.59450&deg;</span>
+                <span id="hudCoords">-7.72700&deg;, 110.60800&deg;</span>
             </div>
             <span class="text-slate-600">|</span>
-            <span>Z:<strong id="hudZoom" class="text-cyan-300">14.7</strong></span>
-            <span>P:<strong id="hudPitch" class="text-amber-300">56&deg;</strong></span>
-            <span>B:<strong id="hudBearing" class="text-emerald-300">-16&deg;</strong></span>
+            <span>Z:<strong id="hudZoom" class="text-cyan-300">14.6</strong></span>
+            <span>P:<strong id="hudPitch" class="text-amber-300">58&deg;</strong></span>
+            <span>B:<strong id="hudBearing" class="text-emerald-300">-10&deg;</strong></span>
         </div>
     </div>
 
@@ -554,13 +566,45 @@
         lucide.createIcons();
 
         // =====================================================================
-        // A. DATASET GEOSPASIAL KECAMATAN KLATEN SELATAN (10 DESA/KELURAHAN)
+        // A. KALIBRASI GEOGRAFIS 10 DESA/KELURAHAN KLATEN SELATAN
+        // Pusat sekitar lat -7.727, lon 110.608
         // =====================================================================
+
+        const VILLAGES_10 = [
+            // 1. Utara / Tengah Utara
+            { id: "gayamprit", label: "KEL. GAYAMPRIT", nama: "Gayamprit", zona: "Utara / Tengah Utara", lat: -7.7215, lng: 110.6075 },
+            { id: "glodogan", label: "DESA GLODOGAN", nama: "Glodogan", zona: "Utara / Tengah Utara", lat: -7.7210, lng: 110.6130 },
+            { id: "merbung", label: "DESA MERBUNG", nama: "Merbung", zona: "Utara / Tengah Utara", lat: -7.7195, lng: 110.6205 },
+
+            // 2. Tengah / Tengah Barat-Timur
+            { id: "danguran", label: "DESA DANGURAN", nama: "Danguran", zona: "Tengah Barat", lat: -7.7275, lng: 110.6045 },
+            { id: "kajoran", label: "DESA KAJORAN", nama: "Kajoran", zona: "Tengah", lat: -7.7270, lng: 110.6120 },
+            { id: "tegalyoso", label: "DESA TEGALYOSO", nama: "Tegalyoso", zona: "Tengah Timur", lat: -7.7270, lng: 110.6195 },
+
+            // 3. Selatan / Tenggara
+            { id: "ngalas", label: "DESA NGALAS", nama: "Ngalas", zona: "Selatan Barat", lat: -7.7340, lng: 110.6015 },
+            { id: "trunuh", label: "DESA TRUNUH", nama: "Trunuh", zona: "Selatan", lat: -7.7345, lng: 110.6085 },
+            { id: "jetis", label: "DESA JETIS", nama: "Jetis", zona: "Selatan Tenggara", lat: -7.7340, lng: 110.6160 },
+            { id: "sumberejo", label: "DESA SUMBEREJO", nama: "Sumberejo", zona: "Tenggara", lat: -7.7350, lng: 110.6230 }
+        ];
+
+        function getVillage(name) {
+            return VILLAGES_10.find(v => v.nama.toLowerCase() === String(name).toLowerCase()) || VILLAGES_10[0];
+        }
+
+        function offsetLngLat(lng, lat, eastMeters, northMeters) {
+            const mPerLat = 110574;
+            const mPerLng = 111320 * Math.cos((lat * Math.PI) / 180);
+            return [
+                Number((lng + eastMeters / mPerLng).toFixed(6)),
+                Number((lat + northMeters / mPerLat).toFixed(6))
+            ];
+        }
 
         function makeRect(lng, lat, wMeters, hMeters, deg = 0) {
             const rad = (deg * Math.PI) / 180;
             const mPerLat = 110574;
-            const mPerLng = 111320 * Math.cos((-7.722 * Math.PI) / 180);
+            const mPerLng = 111320 * Math.cos((lat * Math.PI) / 180);
             const hw = wMeters / 2;
             const hh = hMeters / 2;
             const pts = [
@@ -580,73 +624,80 @@
             return [pts];
         }
 
-        // 1. Batas Administrasi
+        // =====================================================================
+        // B. 7 LAYER TEMATIK SPASIAL & 3D
+        // =====================================================================
+
+        // Layer 1: Batas Administrasi (Kecamatan + Garis Batas 3 Sabuk Wilayah)
         const adminData = {
             type: "FeatureCollection",
             features: [
                 {
                     type: "Feature",
-                    properties: { nama: "Kecamatan Klaten Selatan", tingkat: "Kecamatan", luas_ha: 1443 },
+                    properties: { nama: "Kecamatan Klaten Selatan", tingkat: "Kecamatan" },
                     geometry: {
                         type: "Polygon",
                         coordinates: [[
-                            [110.5720, -7.7075],
-                            [110.5910, -7.7060],
-                            [110.6105, -7.7090],
-                            [110.6155, -7.7215],
-                            [110.6120, -7.7365],
-                            [110.5960, -7.7415],
-                            [110.5785, -7.7385],
-                            [110.5705, -7.7255],
-                            [110.5720, -7.7075]
+                            [110.5985, -7.7165],
+                            [110.6145, -7.7160],
+                            [110.6265, -7.7175],
+                            [110.6275, -7.7285],
+                            [110.6260, -7.7385],
+                            [110.6120, -7.7390],
+                            [110.5980, -7.7375],
+                            [110.5975, -7.7265],
+                            [110.5985, -7.7165]
                         ]]
                     }
                 },
+                // Pemisah Sabuk Utara (-7.721) vs Sabuk Tengah (-7.727)
                 {
                     type: "Feature",
-                    properties: { nama: "Batas Merbung — Gayamprit — Tegalyoso", tingkat: "Desa/Kelurahan" },
+                    properties: { nama: "Batas Sabuk Utara (Gayamprit, Glodogan, Merbung)", tingkat: "Batas Wilayah" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5870, -7.7065],
-                            [110.5898, -7.7185],
-                            [110.5850, -7.7260],
-                            [110.5705, -7.7255]
+                            [110.5985, -7.7242],
+                            [110.6095, -7.7240],
+                            [110.6175, -7.7235],
+                            [110.6268, -7.7235]
+                        ]
+                    }
+                },
+                // Pemisah Sabuk Tengah (-7.727) vs Sabuk Selatan/Tenggara (-7.734)
+                {
+                    type: "Feature",
+                    properties: { nama: "Batas Sabuk Tengah — Selatan/Tenggara", tingkat: "Batas Wilayah" },
+                    geometry: {
+                        type: "LineString",
+                        coordinates: [
+                            [110.5980, -7.7308],
+                            [110.6065, -7.7308],
+                            [110.6145, -7.7308],
+                            [110.6265, -7.7310]
+                        ]
+                    }
+                },
+                // Sekat Vertikal Antar-Desa
+                {
+                    type: "Feature",
+                    properties: { nama: "Sekat Barat — Tengah", tingkat: "Batas Wilayah" },
+                    geometry: {
+                        type: "LineString",
+                        coordinates: [
+                            [110.6048, -7.7165],
+                            [110.6050, -7.7380]
                         ]
                     }
                 },
                 {
                     type: "Feature",
-                    properties: { nama: "Batas Tegalyoso — Danguran — Trunuh", tingkat: "Desa/Kelurahan" },
+                    properties: { nama: "Sekat Tengah — Timur", tingkat: "Batas Wilayah" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5898, -7.7185],
-                            [110.6015, -7.7205],
-                            [110.6155, -7.7215]
-                        ]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { nama: "Batas Glodogan — Kajoran — Jetis — Ngalas", tingkat: "Desa/Kelurahan" },
-                    geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.5850, -7.7260],
-                            [110.5955, -7.7285],
-                            [110.6130, -7.7305]
-                        ]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { nama: "Batas Kajoran — Nglinggi — Ngalas", tingkat: "Desa/Kelurahan" },
-                    geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.5955, -7.7285],
-                            [110.5960, -7.7415]
+                            [110.6162, -7.7165],
+                            [110.6160, -7.7385]
                         ]
                     }
                 }
@@ -655,429 +706,511 @@
 
         const villageLabelsData = {
             type: "FeatureCollection",
-            features: [
-                { type: "Feature", properties: { nama: "KEL. GAYAMPRIT" }, geometry: { type: "Point", coordinates: [110.5855, -7.7192] } },
-                { type: "Feature", properties: { nama: "DESA TEGALYOSO" }, geometry: { type: "Point", coordinates: [110.5968, -7.7180] } },
-                { type: "Feature", properties: { nama: "DESA DANGURAN" }, geometry: { type: "Point", coordinates: [110.6048, -7.7158] } },
-                { type: "Feature", properties: { nama: "DESA GLODOGAN" }, geometry: { type: "Point", coordinates: [110.5920, -7.7245] } },
-                { type: "Feature", properties: { nama: "DESA KAJORAN" }, geometry: { type: "Point", coordinates: [110.5895, -7.7315] } },
-                { type: "Feature", properties: { nama: "DESA MERBUNG" }, geometry: { type: "Point", coordinates: [110.5782, -7.7140] } },
-                { type: "Feature", properties: { nama: "DESA JETIS" }, geometry: { type: "Point", coordinates: [110.5778, -7.7295] } },
-                { type: "Feature", properties: { nama: "DESA NGLINGGI" }, geometry: { type: "Point", coordinates: [110.5880, -7.7375] } },
-                { type: "Feature", properties: { nama: "DESA TRUNUH" }, geometry: { type: "Point", coordinates: [110.5985, -7.7108] } },
-                { type: "Feature", properties: { nama: "DESA NGALAS" }, geometry: { type: "Point", coordinates: [110.6030, -7.7335] } }
-            ]
+            features: VILLAGES_10.map(v => ({
+                type: "Feature",
+                properties: {
+                    nama: v.label,
+                    desa: v.nama,
+                    zona: v.zona,
+                    lat: v.lat,
+                    lng: v.lng
+                },
+                geometry: { type: "Point", coordinates: [v.lng, v.lat] }
+            }))
         };
 
-        // 4. Tutupan Lahan
-        const landcoverData = {
+        // Layer 2: Rumah & Permukiman 3D (Extrusion merata di seluruh 10 desa/kelurahan, warna terakota/persik)
+        const residentialClusters = [
+            // Gayamprit (-7.7215, 110.6075)
+            { desa: "Gayamprit", dx: -45, dy: -22, w: 22, h: 16, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Gayamprit", dx: -15, dy: -26, w: 20, h: 15, tinggi: 8.5, tipe: "Rumah Warga" },
+            { desa: "Gayamprit", dx: 22, dy: -20, w: 24, h: 16, tinggi: 7.0, tipe: "Rumah Warga" },
+            { desa: "Gayamprit", dx: -38, dy: 18, w: 21, h: 15, tinggi: 8.0, tipe: "Klaster Permukiman" },
+            { desa: "Gayamprit", dx: 35, dy: 22, w: 22, h: 16, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Glodogan (-7.7210, 110.6130)
+            { desa: "Glodogan", dx: -42, dy: -18, w: 22, h: 16, tinggi: 8.0, tipe: "Rumah Warga" },
+            { desa: "Glodogan", dx: 18, dy: -24, w: 24, h: 16, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Glodogan", dx: -32, dy: 22, w: 20, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Glodogan", dx: 34, dy: 18, w: 22, h: 16, tinggi: 8.5, tipe: "Klaster Permukiman" },
+
+            // Merbung (-7.7195, 110.6205)
+            { desa: "Merbung", dx: -40, dy: -16, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Merbung", dx: 20, dy: -20, w: 24, h: 16, tinggi: 7.0, tipe: "Rumah Warga" },
+            { desa: "Merbung", dx: -28, dy: 20, w: 20, h: 15, tinggi: 8.0, tipe: "Klaster Permukiman" },
+            { desa: "Merbung", dx: 32, dy: 16, w: 22, h: 15, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Danguran (-7.7275, 110.6045)
+            { desa: "Danguran", dx: -42, dy: -18, w: 22, h: 16, tinggi: 8.0, tipe: "Rumah Warga" },
+            { desa: "Danguran", dx: 20, dy: -22, w: 24, h: 16, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Danguran", dx: -35, dy: 20, w: 21, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Danguran", dx: 34, dy: 20, w: 22, h: 16, tinggi: 8.0, tipe: "Klaster Permukiman" },
+
+            // Kajoran (-7.7270, 110.6120)
+            { desa: "Kajoran", dx: -42, dy: -20, w: 22, h: 16, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Kajoran", dx: 22, dy: -18, w: 23, h: 16, tinggi: 8.5, tipe: "Rumah Warga" },
+            { desa: "Kajoran", dx: -32, dy: 22, w: 21, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Kajoran", dx: 35, dy: 18, w: 22, h: 16, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Tegalyoso (-7.7270, 110.6195)
+            { desa: "Tegalyoso", dx: -40, dy: -18, w: 22, h: 16, tinggi: 8.0, tipe: "Rumah Warga" },
+            { desa: "Tegalyoso", dx: 22, dy: -22, w: 24, h: 16, tinggi: 8.5, tipe: "Rumah Warga" },
+            { desa: "Tegalyoso", dx: -30, dy: 22, w: 20, h: 15, tinggi: 7.5, tipe: "Klaster Permukiman" },
+            { desa: "Tegalyoso", dx: 34, dy: 18, w: 22, h: 16, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Ngalas (-7.7340, 110.6015)
+            { desa: "Ngalas", dx: -38, dy: -16, w: 21, h: 15, tinggi: 7.0, tipe: "Rumah Warga" },
+            { desa: "Ngalas", dx: 22, dy: -20, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Ngalas", dx: -26, dy: 20, w: 20, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Ngalas", dx: 30, dy: 16, w: 21, h: 15, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Trunuh (-7.7345, 110.6085)
+            { desa: "Trunuh", dx: -40, dy: -18, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Trunuh", dx: 22, dy: -20, w: 23, h: 16, tinggi: 8.0, tipe: "Rumah Warga" },
+            { desa: "Trunuh", dx: -30, dy: 20, w: 20, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Trunuh", dx: 32, dy: 18, w: 22, h: 15, tinggi: 7.5, tipe: "Klaster Permukiman" },
+
+            // Jetis (-7.7340, 110.6160)
+            { desa: "Jetis", dx: -38, dy: -18, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Jetis", dx: 20, dy: -20, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Jetis", dx: -28, dy: 20, w: 20, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Jetis", dx: 30, dy: 16, w: 21, h: 15, tinggi: 8.0, tipe: "Klaster Permukiman" },
+
+            // Sumberejo (-7.7350, 110.6230)
+            { desa: "Sumberejo", dx: -38, dy: -16, w: 22, h: 15, tinggi: 7.0, tipe: "Rumah Warga" },
+            { desa: "Sumberejo", dx: 20, dy: -18, w: 22, h: 15, tinggi: 7.5, tipe: "Rumah Warga" },
+            { desa: "Sumberejo", dx: -28, dy: 18, w: 20, h: 15, tinggi: 7.0, tipe: "Klaster Permukiman" },
+            { desa: "Sumberejo", dx: 30, dy: 16, w: 21, h: 15, tinggi: 7.5, tipe: "Klaster Permukiman" }
+        ];
+
+        const residentialData = {
             type: "FeatureCollection",
-            features: [
-                {
+            features: residentialClusters.map((r, i) => {
+                const v = getVillage(r.desa);
+                const [lng, lat] = offsetLngLat(v.lng, v.lat, r.dx, r.dy);
+                return {
                     type: "Feature",
-                    properties: { jenis: "Sawah Irigasi / LP2B & LSD", deskripsi: "Zona sawah produktif Merbung, Gayamprit Barat & Jetis" },
+                    properties: {
+                        id: `RMH-${String(i + 1).padStart(2, '0')}`,
+                        nama: `${r.tipe} ${v.nama} #${i + 1}`,
+                        kategori: "Permukiman / Rumah Warga",
+                        desa: v.nama,
+                        tinggi_dasar: r.tinggi,
+                        tinggi_tampil: r.tinggi,
+                        lng,
+                        lat
+                    },
                     geometry: {
                         type: "Polygon",
-                        coordinates: [[
-                            [110.5730, -7.7100],
-                            [110.5855, -7.7105],
-                            [110.5848, -7.7275],
-                            [110.5720, -7.7265],
-                            [110.5730, -7.7100]
-                        ]]
+                        coordinates: makeRect(lng, lat, r.w, r.h, (i * 7) % 24 - 12)
                     }
-                },
-                {
-                    type: "Feature",
-                    properties: { jenis: "Sawah Irigasi / LP2B & LSD", deskripsi: "Hamparan sawah irigasi Kajoran, Nglinggi & Ngalas" },
-                    geometry: {
-                        type: "Polygon",
-                        coordinates: [[
-                            [110.5810, -7.7285],
-                            [110.6075, -7.7295],
-                            [110.6065, -7.7395],
-                            [110.5800, -7.7375],
-                            [110.5810, -7.7285]
-                        ]]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { jenis: "Area Terbangun / Permukiman", deskripsi: "Kawasan permukiman & jasa Gayamprit, Tegalyoso, Glodogan, Danguran" },
-                    geometry: {
-                        type: "Polygon",
-                        coordinates: [[
-                            [110.5865, -7.7095],
-                            [110.6090, -7.7105],
-                            [110.6105, -7.7278],
-                            [110.5860, -7.7272],
-                            [110.5865, -7.7095]
-                        ]]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { jenis: "Tegalan / Kebun", deskripsi: "Lahan kebun campuran & pekarangan produktif Trunuh — Danguran" },
-                    geometry: {
-                        type: "Polygon",
-                        coordinates: [[
-                            [110.5945, -7.7085],
-                            [110.6085, -7.7095],
-                            [110.6085, -7.7145],
-                            [110.5945, -7.7145],
-                            [110.5945, -7.7085]
-                        ]]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { jenis: "Ruang Terbuka Hijau / Pekarangan", deskripsi: "RTH sempadan sungai & ruang terbuka lingkungan" },
-                    geometry: {
-                        type: "Polygon",
-                        coordinates: [[
-                            [110.5910, -7.7210],
-                            [110.5960, -7.7210],
-                            [110.5960, -7.7272],
-                            [110.5910, -7.7272],
-                            [110.5910, -7.7210]
-                        ]]
-                    }
-                }
-            ]
+                };
+            })
         };
 
-        // 5. Sungai & Irigasi
-        const riversData = {
+        // Layer 3: Tempat Penting & Layanan 3D (Extrusion 3D khusus, tinggi menonjol, warna per kategori kebutuhan warga)
+        const landmarksList = [
+            {
+                id: "POI-01",
+                nama: "RSUP & Layanan Kesehatan Utama",
+                kategori: "Kesehatan",
+                layanan: "IGD 24 Jam, Rawat Jalan & Rawat Inap",
+                jam: "24 Jam Setiap Hari",
+                desa: "Tegalyoso",
+                dx: 0, dy: 4, w: 46, h: 30, tinggi: 26,
+                warna: "#06b6d4"
+            },
+            {
+                id: "POI-02",
+                nama: "Puskesmas Klaten Selatan",
+                kategori: "Kesehatan",
+                layanan: "Layanan Kesehatan Dasar, KIA & Apotek",
+                jam: "Senin–Sabtu (07.30 – 14.00 WIB)",
+                desa: "Gayamprit",
+                dx: 0, dy: 4, w: 34, h: 24, tinggi: 18,
+                warna: "#06b6d4"
+            },
+            {
+                id: "POI-03",
+                nama: "Kantor Kecamatan Klaten Selatan",
+                kategori: "Pemerintahan & Layanan",
+                layanan: "Administrasi Kependudukan & Pelayanan Publik",
+                jam: "Senin–Jumat (08.00 – 15.30 WIB)",
+                desa: "Glodogan",
+                dx: 0, dy: 4, w: 38, h: 26, tinggi: 20,
+                warna: "#8b5cf6"
+            },
+            {
+                id: "POI-04",
+                nama: "Balai Desa & Pelayanan Trunuh",
+                kategori: "Pemerintahan & Layanan",
+                layanan: "Pelayanan Surat Desa & Musyawarah Warga",
+                jam: "Senin–Jumat (08.00 – 14.30 WIB)",
+                desa: "Trunuh",
+                dx: 0, dy: 4, w: 32, h: 22, tinggi: 16.5,
+                warna: "#8b5cf6"
+            },
+            {
+                id: "POI-05",
+                nama: "Balai Desa & Pelayanan Merbung",
+                kategori: "Pemerintahan & Layanan",
+                layanan: "Administrasi Desa & Layanan Kemasyarakatan",
+                jam: "Senin–Jumat (08.00 – 14.30 WIB)",
+                desa: "Merbung",
+                dx: 0, dy: 4, w: 32, h: 22, tinggi: 16.5,
+                warna: "#8b5cf6"
+            },
+            {
+                id: "POI-06",
+                nama: "Simpul & Terminal Transportasi Danguran",
+                kategori: "Transportasi",
+                layanan: "Trayek Angkutan & Akses Antar-Wilayah",
+                jam: "05.00 – 21.00 WIB",
+                desa: "Danguran",
+                dx: 0, dy: 4, w: 44, h: 26, tinggi: 19,
+                warna: "#f59e0b"
+            },
+            {
+                id: "POI-07",
+                nama: "Kompleks Pendidikan Kajoran",
+                kategori: "Pendidikan",
+                layanan: "Kegiatan Belajar Mengajar & Perpustakaan",
+                jam: "Senin–Sabtu (07.00 – 15.00 WIB)",
+                desa: "Kajoran",
+                dx: 0, dy: 4, w: 40, h: 26, tinggi: 18.5,
+                warna: "#10b981"
+            },
+            {
+                id: "POI-08",
+                nama: "Sekolah Dasar & Taman Belajar Jetis",
+                kategori: "Pendidikan",
+                layanan: "Pendidikan Dasar Warga Jetis & Sekitarnya",
+                jam: "Senin–Sabtu (07.00 – 13.30 WIB)",
+                desa: "Jetis",
+                dx: 0, dy: 4, w: 34, h: 22, tinggi: 16,
+                warna: "#10b981"
+            },
+            {
+                id: "POI-09",
+                nama: "Pasar & Pusat Ekonomi Gayamprit",
+                kategori: "Ekonomi & Pasar",
+                layanan: "Pasar Rakyat, Kebutuhan Pokok & UMKM",
+                jam: "Setiap Hari (04.30 – 16.00 WIB)",
+                desa: "Gayamprit",
+                dx: 4, dy: -36, w: 38, h: 24, tinggi: 17.5,
+                warna: "#ec4899"
+            },
+            {
+                id: "POI-10",
+                nama: "Sentra Usaha & Niaga Sumberejo",
+                kategori: "Ekonomi & Pasar",
+                layanan: "Perdagangan Lokal, Hasil Tani & Jasa",
+                jam: "Setiap Hari (06.00 – 18.00 WIB)",
+                desa: "Sumberejo",
+                dx: 0, dy: 4, w: 34, h: 22, tinggi: 16.5,
+                warna: "#ec4899"
+            },
+            {
+                id: "POI-11",
+                nama: "Masjid Agung & Ruang Sosial Ngalas",
+                kategori: "Sosial & Ibadah",
+                layanan: "Tempat Ibadah, Pengajian & Kegiatan Sosial",
+                jam: "Buka Setiap Hari",
+                desa: "Ngalas",
+                dx: 0, dy: 4, w: 32, h: 24, tinggi: 19.5,
+                warna: "#f43f5e"
+            },
+            {
+                id: "POI-12",
+                nama: "Balai Sosial & Ibadah Glodogan",
+                kategori: "Sosial & Ibadah",
+                layanan: "Kegiatan Sosial Warga & Keagamaan",
+                jam: "Buka Setiap Hari",
+                desa: "Glodogan",
+                dx: 4, dy: -34, w: 30, h: 22, tinggi: 17,
+                warna: "#f43f5e"
+            }
+        ];
+
+        const landmarks3DData = {
             type: "FeatureCollection",
-            features: [
-                {
+            features: landmarksList.map(item => {
+                const v = getVillage(item.desa);
+                const [lng, lat] = offsetLngLat(v.lng, v.lat, item.dx, item.dy);
+                return {
                     type: "Feature",
-                    properties: { nama: "Aliran Sungai Utama Klaten Selatan", tipe: "Sungai Utama", lebar: "16 m" },
+                    properties: {
+                        id: item.id,
+                        nama: item.nama,
+                        kategori: item.kategori,
+                        layanan: item.layanan,
+                        jam: item.jam,
+                        desa: v.nama,
+                        alamat: `Desa/Kel. ${v.nama}, Kec. Klaten Selatan`,
+                        tinggi_dasar: item.tinggi,
+                        tinggi_tampil: item.tinggi,
+                        warna: item.warna,
+                        lng,
+                        lat
+                    },
                     geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.5838, -7.7065],
-                            [110.5865, -7.7128],
-                            [110.5895, -7.7185],
-                            [110.5938, -7.7235],
-                            [110.5982, -7.7292],
-                            [110.6022, -7.7355],
-                            [110.6050, -7.7405]
-                        ]
+                        type: "Polygon",
+                        coordinates: makeRect(lng, lat, item.w, item.h, 0)
                     }
-                },
-                {
-                    type: "Feature",
-                    properties: { nama: "Saluran Irigasi Primer Gayamprit — Jetis", tipe: "Saluran Irigasi", lebar: "5.5 m" },
-                    geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.5865, -7.7128],
-                            [110.5808, -7.7172],
-                            [110.5772, -7.7235],
-                            [110.5755, -7.7325]
-                        ]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { nama: "Saluran Irigasi Sekunder Danguran — Ngalas", tipe: "Saluran Irigasi", lebar: "4.5 m" },
-                    geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.5938, -7.7235],
-                            [110.6018, -7.7258],
-                            [110.6095, -7.7285]
-                        ]
-                    }
-                }
-            ]
+                };
+            })
         };
 
-        // 3. Jaringan Jalan
+        const landmarksPointsData = {
+            type: "FeatureCollection",
+            features: landmarks3DData.features.map(f => ({
+                type: "Feature",
+                properties: f.properties,
+                geometry: { type: "Point", coordinates: [f.properties.lng, f.properties.lat] }
+            }))
+        };
+
+        // Layer 4: Jaringan Jalan (Utama/Arteri, Kolektor & Lokal)
         const roadsData = {
             type: "FeatureCollection",
             features: [
                 {
                     type: "Feature",
-                    properties: { nama: "Jalan Arteri Jogja — Solo", kelas: "Arteri", lebar: "22 m" },
+                    properties: { nama: "Jalan Arteri Utama Klaten Selatan", kelas: "Arteri", lebar: "20 m" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5725, -7.7224],
-                            [110.5820, -7.7204],
-                            [110.5915, -7.7184],
-                            [110.6005, -7.7164],
-                            [110.6135, -7.7136]
+                            [110.5980, -7.7242],
+                            [110.6075, -7.7240],
+                            [110.6160, -7.7238],
+                            [110.6268, -7.7235]
                         ]
                     }
                 },
                 {
                     type: "Feature",
-                    properties: { nama: "Jl. Pemuda Selatan (Kolektor Utama)", kelas: "Kolektor", lebar: "16 m" },
+                    properties: { nama: "Jalan Kolektor Barat (Gayamprit — Danguran — Ngalas)", kelas: "Kolektor", lebar: "13 m" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5915, -7.7184],
-                            [110.5932, -7.7128],
-                            [110.5950, -7.7068]
+                            [110.6075, -7.7175],
+                            [110.6070, -7.7215],
+                            [110.6045, -7.7275],
+                            [110.6015, -7.7340],
+                            [110.6010, -7.7380]
                         ]
                     }
                 },
                 {
                     type: "Feature",
-                    properties: { nama: "Jl. Ki Ageng Gribig (Glodogan — Kajoran)", kelas: "Kolektor", lebar: "12 m" },
+                    properties: { nama: "Jalan Kolektor Tengah (Glodogan — Kajoran — Trunuh)", kelas: "Kolektor", lebar: "12 m" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5915, -7.7184],
-                            [110.5910, -7.7245],
-                            [110.5902, -7.7310],
-                            [110.5892, -7.7395]
+                            [110.6130, -7.7170],
+                            [110.6130, -7.7210],
+                            [110.6120, -7.7270],
+                            [110.6085, -7.7345],
+                            [110.6085, -7.7385]
                         ]
                     }
                 },
                 {
                     type: "Feature",
-                    properties: { nama: "Jl. Dr. Soeradji Tirtonegoro (Tegalyoso)", kelas: "Kolektor", lebar: "14 m" },
+                    properties: { nama: "Jalan Kolektor Timur (Merbung — Tegalyoso — Jetis — Sumberejo)", kelas: "Kolektor", lebar: "12 m" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5965, -7.7173],
-                            [110.5985, -7.7225],
-                            [110.6015, -7.7295]
+                            [110.6205, -7.7170],
+                            [110.6205, -7.7195],
+                            [110.6195, -7.7270],
+                            [110.6160, -7.7340],
+                            [110.6230, -7.7350],
+                            [110.6235, -7.7385]
                         ]
                     }
                 },
                 {
                     type: "Feature",
-                    properties: { nama: "Jalan Lokal Gayamprit — Merbung", kelas: "Lokal", lebar: "7 m" },
+                    properties: { nama: "Jalan Lokal Penghubung Selatan (Ngalas — Trunuh — Jetis — Sumberejo)", kelas: "Lokal", lebar: "7 m" },
                     geometry: {
                         type: "LineString",
                         coordinates: [
-                            [110.5820, -7.7204],
-                            [110.5832, -7.7265],
-                            [110.5910, -7.7245]
-                        ]
-                    }
-                },
-                {
-                    type: "Feature",
-                    properties: { nama: "Jalan Lokal Danguran — Ngalas", kelas: "Lokal", lebar: "7.5 m" },
-                    geometry: {
-                        type: "LineString",
-                        coordinates: [
-                            [110.6005, -7.7164],
-                            [110.6042, -7.7222],
-                            [110.6080, -7.7285]
+                            [110.6015, -7.7340],
+                            [110.6085, -7.7345],
+                            [110.6160, -7.7340],
+                            [110.6230, -7.7350]
                         ]
                     }
                 }
             ]
         };
 
-        // 6. Persil Bidang Tanah
-        const parcelSpecs = [
-            { id: "PRS-01", nib: "11.10.08.01.00412", hak: "SHM No. 01428", pemilik: "H. Ahmad Sudirman", luas: 485, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.850.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Gayamprit", lng: 110.5882, lat: -7.7212, w: 24, h: 20, ang: 12 },
-            { id: "PRS-02", nib: "11.10.08.01.00413", hak: "SHM No. 01429", pemilik: "Siti Rahmawati", luas: 360, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.850.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Gayamprit", lng: 110.5885, lat: -7.7215, w: 20, h: 18, ang: 12 },
-            { id: "PRS-03", nib: "11.10.08.01.00414", hak: "HGB No. 00215", pemilik: "PT. Klaten Niaga Jaya", luas: 1240, lsd: "NON_LSD", lsdLabel: "Non-LSD (Koridor Jasa)", znt: "Rp 3.400.000 / m²", guna: "Komersial / Pasar", desa: "Gayamprit", lng: 110.5892, lat: -7.7195, w: 42, h: 32, ang: 12 },
-            { id: "PRS-04", nib: "11.10.08.01.00440", hak: "SHM No. 01501", pemilik: "Muhammad Yusuf", luas: 495, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.900.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Gayamprit", lng: 110.5868, lat: -7.7198, w: 25, h: 20, ang: 12 },
-            { id: "PRS-05", nib: "11.10.08.02.00891", hak: "Hak Pakai No. 00012", pemilik: "RSUP dr. Soeradji Tirtonegoro", luas: 18500, lsd: "NON_LSD", lsdLabel: "Non-LSD (Fasilitas Umum)", znt: "Rp 2.950.000 / m²", guna: "Fasilitas Kesehatan", desa: "Tegalyoso", lng: 110.5976, lat: -7.7200, w: 132, h: 126, ang: 12 },
-            { id: "PRS-06", nib: "11.10.08.02.00918", hak: "HGB No. 00402", pemilik: "Koperasi Sejahtera Bersama", luas: 890, lsd: "NON_LSD", lsdLabel: "Non-LSD (Koridor Jasa)", znt: "Rp 3.100.000 / m²", guna: "Komersial / Ruko", desa: "Tegalyoso", lng: 110.5952, lat: -7.7178, w: 32, h: 28, ang: 12 },
-            { id: "PRS-07", nib: "11.10.08.02.00925", hak: "SHM No. 01610", pemilik: "Dr. Wahyu Nugroho", luas: 570, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 2.050.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Tegalyoso", lng: 110.5962, lat: -7.7217, w: 26, h: 22, ang: 12 },
-            { id: "PRS-08", nib: "11.10.08.03.00118", hak: "SHM No. 00874", pemilik: "Bambang Wijaya", luas: 2450, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 650.000 / m²", guna: "Sawah Irigasi", desa: "Gayamprit", lng: 110.5805, lat: -7.7222, w: 55, h: 45, ang: 10 },
-            { id: "PRS-09", nib: "11.10.08.03.00119", hak: "SHM No. 00875", pemilik: "Kelompok Tani Sri Makmur", luas: 3120, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 650.000 / m²", guna: "Sawah Irigasi", desa: "Gayamprit", lng: 110.5811, lat: -7.7227, w: 60, h: 52, ang: 10 },
-            { id: "PRS-10", nib: "11.10.08.03.00120", hak: "SHM No. 00912", pemilik: "Endang Lestari", luas: 1980, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 620.000 / m²", guna: "Sawah Irigasi", desa: "Merbung", lng: 110.5799, lat: -7.7228, w: 48, h: 41, ang: 10 },
-            { id: "PRS-11", nib: "11.10.08.03.00125", hak: "Tanah Kas Desa", pemilik: "Kas Desa Merbung", luas: 2740, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 600.000 / m²", guna: "Sawah Irigasi", desa: "Merbung", lng: 110.5775, lat: -7.7165, w: 56, h: 48, ang: 10 },
-            { id: "PRS-12", nib: "11.10.08.04.00331", hak: "Hak Pakai No. 00008", pemilik: "Kantor Kecamatan Klaten Selatan", luas: 3400, lsd: "NON_LSD", lsdLabel: "Non-LSD (Pelayanan Publik)", znt: "Rp 2.150.000 / m²", guna: "Kantor Pelayanan Publik", desa: "Glodogan", lng: 110.5922, lat: -7.7235, w: 62, h: 55, ang: 8 },
-            { id: "PRS-13", nib: "11.10.08.04.00335", hak: "SHM No. 02104", pemilik: "Drs. Hendro Purnomo", luas: 520, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.650.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Glodogan", lng: 110.5918, lat: -7.7252, w: 26, h: 20, ang: 8 },
-            { id: "PRS-14", nib: "11.10.08.04.00336", hak: "SHM No. 02105", pemilik: "Rina Kusumawardani", luas: 440, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.650.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Glodogan", lng: 110.5921, lat: -7.7255, w: 22, h: 20, ang: 8 },
-            { id: "PRS-15", nib: "11.10.08.04.00337", hak: "HGB No. 00319", pemilik: "CV. Mitra Agro Klaten", luas: 980, lsd: "NON_LSD", lsdLabel: "Non-LSD (Jasa & Gudang)", znt: "Rp 1.950.000 / m²", guna: "Komersial / Gudang", desa: "Glodogan", lng: 110.5925, lat: -7.7258, w: 35, h: 28, ang: 8 },
-            { id: "PRS-16", nib: "11.10.08.05.00511", hak: "Hak Pakai No. 00041", pemilik: "Unit Layanan Kesehatan Danguran", luas: 1450, lsd: "NON_LSD", lsdLabel: "Non-LSD (Fasilitas Kesehatan)", znt: "Rp 1.850.000 / m²", guna: "Fasilitas Kesehatan", desa: "Danguran", lng: 110.6018, lat: -7.7192, w: 40, h: 36, ang: 12 },
-            { id: "PRS-17", nib: "11.10.08.05.00518", hak: "SHM No. 01772", pemilik: "Agus Setiawan", luas: 610, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.750.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Danguran", lng: 110.6025, lat: -7.7196, w: 28, h: 22, ang: 12 },
-            { id: "PRS-18", nib: "11.10.08.05.00530", hak: "Hak Pakai No. 00005", pemilik: "Simpul Transportasi Danguran", luas: 12800, lsd: "NON_LSD", lsdLabel: "Non-LSD (Transportasi)", znt: "Rp 3.250.000 / m²", guna: "Terminal Transportasi", desa: "Danguran", lng: 110.6032, lat: -7.7150, w: 118, h: 102, ang: 12 },
-            { id: "PRS-19", nib: "11.10.08.06.00701", hak: "Hak Pakai No. 00021", pemilik: "Sarana Pendidikan Kajoran", luas: 4600, lsd: "NON_LSD", lsdLabel: "Non-LSD (Pendidikan)", znt: "Rp 1.450.000 / m²", guna: "Fasilitas Pendidikan", desa: "Kajoran", lng: 110.5892, lat: -7.7295, w: 72, h: 62, ang: 5 },
-            { id: "PRS-20", nib: "11.10.08.06.00712", hak: "SHM No. 01988", pemilik: "Sri Wahyuni", luas: 2850, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 600.000 / m²", guna: "Sawah Irigasi", desa: "Kajoran", lng: 110.5915, lat: -7.7315, w: 58, h: 49, ang: 5 },
-            { id: "PRS-21", nib: "11.10.08.07.00610", hak: "SHM No. 01122", pemilik: "Hartono Subagyo", luas: 2210, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 640.000 / m²", guna: "Sawah Irigasi", desa: "Ngalas", lng: 110.6005, lat: -7.7322, w: 52, h: 44, ang: 6 },
-            { id: "PRS-22", nib: "11.10.08.08.00805", hak: "SHM No. 01309", pemilik: "Ratna Dewi Sari", luas: 540, lsd: "NON_LSD", lsdLabel: "Non-LSD (Permukiman)", znt: "Rp 1.550.000 / m²", guna: "Hunian / Tempat Tinggal", desa: "Trunuh", lng: 110.5990, lat: -7.7122, w: 27, h: 21, ang: 10 },
-            { id: "PRS-23", nib: "11.10.08.09.00455", hak: "Wakaf / Sosial", pemilik: "Nadzir Sosial Nglinggi", luas: 1120, lsd: "NON_LSD", lsdLabel: "Non-LSD (Sosial & RTH)", znt: "Rp 1.150.000 / m²", guna: "Fasilitas Sosial / RTH", desa: "Nglinggi", lng: 110.5878, lat: -7.7362, w: 38, h: 30, ang: 4 },
-            { id: "PRS-24", nib: "11.10.08.09.00460", hak: "SHM No. 01470", pemilik: "Suyanto Hadi", luas: 2390, lsd: "LSD", lsdLabel: "LSD / LP2B (Dilindungi)", znt: "Rp 610.000 / m²", guna: "Sawah Irigasi", desa: "Nglinggi", lng: 110.5865, lat: -7.7378, w: 54, h: 44, ang: 4 }
-        ];
-
-        const parcelsData = {
-            type: "FeatureCollection",
-            features: parcelSpecs.map(p => ({
-                type: "Feature",
-                properties: {
-                    id: p.id,
-                    nib: p.nib,
-                    status_hak: p.hak,
-                    pemegang_hak: p.pemilik,
-                    luas_m2: p.luas,
-                    lsd_code: p.lsd,
-                    status_lsd: p.lsdLabel,
-                    znt: p.znt,
-                    penggunaan: p.guna,
-                    desa: p.desa,
-                    lng: p.lng,
-                    lat: p.lat
-                },
-                geometry: {
-                    type: "Polygon",
-                    coordinates: makeRect(p.lng, p.lat, p.w, p.h, p.ang)
-                }
-            }))
-        };
-
-        // 2. Bangunan 3D
-        const buildingSpecs = [
-            { nama: "Gedung Utama RSUP dr. Soeradji Tirtonegoro", fungsi: "Fasilitas Kesehatan", lantai: 6, tinggi: 28, desa: "Tegalyoso", lng: 110.5975, lat: -7.7198, w: 66, h: 30, ang: 12 },
-            { nama: "Paviliun Layanan & IGD RSUP Soeradji", fungsi: "Fasilitas Kesehatan", lantai: 4, tinggi: 19, desa: "Tegalyoso", lng: 110.5982, lat: -7.7205, w: 52, h: 24, ang: 12 },
-            { nama: "Gedung Diagnostik Terpadu", fungsi: "Fasilitas Kesehatan", lantai: 3, tinggi: 15, desa: "Tegalyoso", lng: 110.5970, lat: -7.7204, w: 34, h: 20, ang: 12 },
-            { nama: "Bangunan Utama Terminal Ir. Soekarno", fungsi: "Fasilitas Publik", lantai: 3, tinggi: 18, desa: "Danguran", lng: 110.6031, lat: -7.7148, w: 72, h: 26, ang: 12 },
-            { nama: "Selasar Keberangkatan Antar-Kota", fungsi: "Fasilitas Publik", lantai: 2, tinggi: 11.5, desa: "Danguran", lng: 110.6035, lat: -7.7155, w: 78, h: 16, ang: 12 },
-            { nama: "Kantor Kecamatan Klaten Selatan", fungsi: "Fasilitas Publik", lantai: 2, tinggi: 13, desa: "Glodogan", lng: 110.5922, lat: -7.7235, w: 34, h: 24, ang: 8 },
-            { nama: "Puskesmas / Layanan Kesehatan Danguran", fungsi: "Fasilitas Kesehatan", lantai: 2, tinggi: 12, desa: "Danguran", lng: 110.6018, lat: -7.7192, w: 28, h: 22, ang: 12 },
-            { nama: "Gedung Sekolah Kajoran", fungsi: "Fasilitas Publik", lantai: 2, tinggi: 12, desa: "Kajoran", lng: 110.5892, lat: -7.7295, w: 48, h: 25, ang: 5 },
-            { nama: "Pasar Gayamprit & Pertokoan", fungsi: "Komersial / Pertokoan", lantai: 2, tinggi: 13.5, desa: "Gayamprit", lng: 110.5892, lat: -7.7195, w: 36, h: 24, ang: 12 },
-            { nama: "Deretan Ruko Arteri Tegalyoso", fungsi: "Komersial / Pertokoan", lantai: 3, tinggi: 15, desa: "Tegalyoso", lng: 110.5952, lat: -7.7178, w: 28, h: 18, ang: 12 },
-            { nama: "Pusat Niaga & Hotel Klaten Selatan", fungsi: "Komersial / Pertokoan", lantai: 5, tinggi: 22, desa: "Tegalyoso", lng: 110.5941, lat: -7.7181, w: 30, h: 22, ang: 12 },
-            { nama: "Gudang & Jasa Glodogan", fungsi: "Komersial / Pertokoan", lantai: 1, tinggi: 9.5, desa: "Glodogan", lng: 110.5925, lat: -7.7258, w: 24, h: 16, ang: 8 },
-            { nama: "Hunian Gayamprit Blok 1", fungsi: "Permukiman", lantai: 1, tinggi: 6, desa: "Gayamprit", lng: 110.5882, lat: -7.7212, w: 14, h: 11, ang: 12 },
-            { nama: "Hunian Gayamprit Blok 2", fungsi: "Permukiman", lantai: 2, tinggi: 8.5, desa: "Gayamprit", lng: 110.5885, lat: -7.7215, w: 13, h: 10, ang: 12 },
-            { nama: "Hunian Gayamprit Blok 3", fungsi: "Permukiman", lantai: 1, tinggi: 5.5, desa: "Gayamprit", lng: 110.5868, lat: -7.7198, w: 15, h: 11, ang: 12 },
-            { nama: "Hunian Tegalyoso 1", fungsi: "Permukiman", lantai: 2, tinggi: 8, desa: "Tegalyoso", lng: 110.5962, lat: -7.7217, w: 16, h: 12, ang: 12 },
-            { nama: "Hunian Glodogan 1", fungsi: "Permukiman", lantai: 1, tinggi: 6, desa: "Glodogan", lng: 110.5918, lat: -7.7252, w: 15, h: 11, ang: 8 },
-            { nama: "Hunian Glodogan 2", fungsi: "Permukiman", lantai: 2, tinggi: 8, desa: "Glodogan", lng: 110.5921, lat: -7.7255, w: 14, h: 11, ang: 8 },
-            { nama: "Hunian Danguran", fungsi: "Permukiman", lantai: 2, tinggi: 8.5, desa: "Danguran", lng: 110.6025, lat: -7.7196, w: 16, h: 12, ang: 12 },
-            { nama: "Hunian Trunuh", fungsi: "Permukiman", lantai: 1, tinggi: 6.5, desa: "Trunuh", lng: 110.5990, lat: -7.7122, w: 16, h: 12, ang: 10 }
-        ];
-
-        const buildingsData = {
-            type: "FeatureCollection",
-            features: buildingSpecs.map((b, idx) => ({
-                type: "Feature",
-                properties: {
-                    id: `BLD-${String(idx + 1).padStart(2, '0')}`,
-                    nama: b.nama,
-                    fungsi: b.fungsi,
-                    lantai: b.lantai,
-                    tinggi_dasar: b.tinggi,
-                    tinggi_tampil: b.tinggi,
-                    desa: b.desa,
-                    lng: b.lng,
-                    lat: b.lat
-                },
-                geometry: {
-                    type: "Polygon",
-                    coordinates: makeRect(b.lng, b.lat, b.w, b.h, b.ang)
-                }
-            }))
-        };
-
-        // 7. Fasilitas Umum
-        const poiData = {
+        // Layer 5: Tutupan Lahan (Sawah/Pertanian, Tegalan/Kebun, Ruang Terbuka Hijau)
+        const landcoverData = {
             type: "FeatureCollection",
             features: [
                 {
                     type: "Feature",
-                    properties: {
-                        nama: "RSUP dr. Soeradji Tirtonegoro Klaten",
-                        kategori: "Kesehatan Rujukan",
-                        desa: "Tegalyoso",
-                        alamat: "Jl. Dr. Soeradji Tirtonegoro No.1, Tegalyoso, Klaten Selatan",
-                        operasional: "24 Jam",
-                        warna: "#06b6d4"
-                    },
-                    geometry: { type: "Point", coordinates: [110.5975, -7.7198] }
+                    properties: { jenis: "Sawah / Pertanian", deskripsi: "Hamparan sawah irigasi produktif sekitar Danguran, Kajoran & Trunuh" },
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: [[
+                            [110.6010, -7.7295],
+                            [110.6145, -7.7295],
+                            [110.6145, -7.7375],
+                            [110.6010, -7.7375],
+                            [110.6010, -7.7295]
+                        ]]
+                    }
                 },
                 {
                     type: "Feature",
-                    properties: {
-                        nama: "Terminal Ir. Soekarno Klaten",
-                        kategori: "Transportasi Umum",
-                        desa: "Danguran",
-                        alamat: "Koridor Solo–Jogja, Danguran, Klaten Selatan",
-                        operasional: "24 Jam",
-                        warna: "#f59e0b"
-                    },
-                    geometry: { type: "Point", coordinates: [110.6031, -7.7148] }
+                    properties: { jenis: "Tegalan / Kebun", deskripsi: "Lahan kebun campuran & pekarangan sekitar Merbung, Jetis & Sumberejo" },
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: [[
+                            [110.6165, -7.7180],
+                            [110.6258, -7.7180],
+                            [110.6258, -7.7290],
+                            [110.6165, -7.7290],
+                            [110.6165, -7.7180]
+                        ]]
+                    }
                 },
                 {
                     type: "Feature",
-                    properties: {
-                        nama: "Kantor Kecamatan Klaten Selatan",
-                        kategori: "Pelayanan Publik Kecamatan",
-                        desa: "Glodogan",
-                        alamat: "Jl. Ki Ageng Gribig, Glodogan, Klaten Selatan",
-                        operasional: "Senin–Jumat (Jam Kerja)",
-                        warna: "#8b5cf6"
-                    },
-                    geometry: { type: "Point", coordinates: [110.5922, -7.7235] }
-                },
-                {
-                    type: "Feature",
-                    properties: {
-                        nama: "Fasilitas Kesehatan Danguran",
-                        kategori: "Kesehatan Tingkat Pertama",
-                        desa: "Danguran",
-                        alamat: "Desa Danguran, Kecamatan Klaten Selatan",
-                        operasional: "Harian",
-                        warna: "#14b8a6"
-                    },
-                    geometry: { type: "Point", coordinates: [110.6018, -7.7192] }
-                },
-                {
-                    type: "Feature",
-                    properties: {
-                        nama: "Sarana Pendidikan Kajoran",
-                        kategori: "Pendidikan",
-                        desa: "Kajoran",
-                        alamat: "Desa Kajoran, Kecamatan Klaten Selatan",
-                        operasional: "Senin–Sabtu",
-                        warna: "#22c55e"
-                    },
-                    geometry: { type: "Point", coordinates: [110.5892, -7.7295] }
-                },
-                {
-                    type: "Feature",
-                    properties: {
-                        nama: "Pasar Gayamprit",
-                        kategori: "Pasar & Perdagangan",
-                        desa: "Gayamprit",
-                        alamat: "Kelurahan Gayamprit, Kecamatan Klaten Selatan",
-                        operasional: "05.00 – 17.00 WIB",
-                        warna: "#ec4899"
-                    },
-                    geometry: { type: "Point", coordinates: [110.5892, -7.7195] }
-                },
-                {
-                    type: "Feature",
-                    properties: {
-                        nama: "RTH & Ruang Sosial Nglinggi",
-                        kategori: "RTH & Sosial",
-                        desa: "Nglinggi",
-                        alamat: "Desa Nglinggi, Kecamatan Klaten Selatan",
-                        operasional: "Terbuka",
-                        warna: "#f43f5e"
-                    },
-                    geometry: { type: "Point", coordinates: [110.5878, -7.7362] }
+                    properties: { jenis: "Ruang Terbuka Hijau", deskripsi: "Ruang terbuka hijau & kawasan resapan selatan Klaten Selatan" },
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: [[
+                            [110.5990, -7.7315],
+                            [110.6255, -7.7315],
+                            [110.6255, -7.7382],
+                            [110.5990, -7.7382],
+                            [110.5990, -7.7315]
+                        ]]
+                    }
                 }
             ]
         };
 
+        // Layer 6: Sungai & Saluran Irigasi
+        const riversData = {
+            type: "FeatureCollection",
+            features: [
+                {
+                    type: "Feature",
+                    properties: { nama: "Aliran Sungai Utama Klaten Selatan", tipe: "Sungai Utama", lebar: "15 m" },
+                    geometry: {
+                        type: "LineString",
+                        coordinates: [
+                            [110.6095, -7.7168],
+                            [110.6105, -7.7225],
+                            [110.6135, -7.7285],
+                            [110.6155, -7.7345],
+                            [110.6170, -7.7385]
+                        ]
+                    }
+                },
+                {
+                    type: "Feature",
+                    properties: { nama: "Saluran Irigasi Barat (Danguran — Ngalas)", tipe: "Saluran Irigasi", lebar: "5 m" },
+                    geometry: {
+                        type: "LineString",
+                        coordinates: [
+                            [110.6025, -7.7220],
+                            [110.6020, -7.7280],
+                            [110.6010, -7.7350],
+                            [110.6005, -7.7382]
+                        ]
+                    }
+                },
+                {
+                    type: "Feature",
+                    properties: { nama: "Saluran Irigasi Timur (Tegalyoso — Jetis — Sumberejo)", tipe: "Saluran Irigasi", lebar: "5 m" },
+                    geometry: {
+                        type: "LineString",
+                        coordinates: [
+                            [110.6215, -7.7210],
+                            [110.6205, -7.7275],
+                            [110.6195, -7.7335],
+                            [110.6215, -7.7380]
+                        ]
+                    }
+                }
+            ]
+        };
+
+        // Layer 7: Persil Bidang Tanah (NIB, Status Hak, Luas, Desa, Penggunaan, Zona Nilai Tanah)
+        const parcelDefs = [
+            { nib: "11.10.08.01.00101", hak: "SHM No. 01101", luas: 520, desa: "Gayamprit", guna: "Hunian / Permukiman", znt: "Rp 1.950.000 / m²", lsd: "NON_LSD", dx: -18, dy: 14, w: 28, h: 20 },
+            { nib: "11.10.08.01.00102", hak: "HGB No. 00112", luas: 1180, desa: "Gayamprit", guna: "Komersial / Pasar", znt: "Rp 3.250.000 / m²", lsd: "NON_LSD", dx: 22, dy: -16, w: 38, h: 26 },
+            { nib: "11.10.08.02.00201", hak: "Hak Pakai No. 00009", luas: 2850, desa: "Glodogan", guna: "Pelayanan Pemerintahan", znt: "Rp 2.200.000 / m²", lsd: "NON_LSD", dx: -22, dy: 16, w: 44, h: 30 },
+            { nib: "11.10.08.02.00202", hak: "SHM No. 01204", luas: 460, desa: "Glodogan", guna: "Hunian / Permukiman", znt: "Rp 1.750.000 / m²", lsd: "NON_LSD", dx: 24, dy: -14, w: 26, h: 20 },
+            { nib: "11.10.08.03.00301", hak: "SHM No. 01305", luas: 640, desa: "Merbung", guna: "Hunian / Permukiman", znt: "Rp 1.500.000 / m²", lsd: "NON_LSD", dx: -20, dy: 14, w: 30, h: 22 },
+            { nib: "11.10.08.03.00302", hak: "SHM No. 00702", luas: 2450, desa: "Merbung", guna: "Pertanian / Kebun", znt: "Rp 720.000 / m²", lsd: "LSD", dx: 24, dy: -16, w: 46, h: 34 },
+            { nib: "11.10.08.04.00401", hak: "Hak Pakai No. 00018", luas: 3600, desa: "Danguran", guna: "Transportasi / Layanan", znt: "Rp 2.850.000 / m²", lsd: "NON_LSD", dx: -22, dy: 14, w: 46, h: 30 },
+            { nib: "11.10.08.04.00402", hak: "SHM No. 00810", luas: 2180, desa: "Danguran", guna: "Sawah Irigasi (LSD/LP2B)", znt: "Rp 650.000 / m²", lsd: "LSD", dx: 24, dy: -16, w: 44, h: 32 },
+            { nib: "11.10.08.05.00501", hak: "Hak Pakai No. 00024", luas: 3100, desa: "Kajoran", guna: "Fasilitas Pendidikan", znt: "Rp 1.550.000 / m²", lsd: "NON_LSD", dx: -20, dy: 14, w: 42, h: 28 },
+            { nib: "11.10.08.05.00502", hak: "SHM No. 00845", luas: 2640, desa: "Kajoran", guna: "Sawah Irigasi (LSD/LP2B)", znt: "Rp 640.000 / m²", lsd: "LSD", dx: 24, dy: -16, w: 46, h: 34 },
+            { nib: "11.10.08.06.00601", hak: "Hak Pakai No. 00011", luas: 9800, desa: "Tegalyoso", guna: "Fasilitas Kesehatan", znt: "Rp 2.750.000 / m²", lsd: "NON_LSD", dx: -24, dy: 16, w: 54, h: 38 },
+            { nib: "11.10.08.06.00602", hak: "SHM No. 01620", luas: 540, desa: "Tegalyoso", guna: "Hunian / Permukiman", znt: "Rp 1.950.000 / m²", lsd: "NON_LSD", dx: 26, dy: -16, w: 28, h: 20 },
+            { nib: "11.10.08.07.00701", hak: "SHM No. 00915", luas: 1890, desa: "Ngalas", guna: "Sawah & Sosial (LSD/LP2B)", znt: "Rp 680.000 / m²", lsd: "LSD", dx: -20, dy: 14, w: 42, h: 30 },
+            { nib: "11.10.08.07.00702", hak: "SHM No. 01705", luas: 480, desa: "Ngalas", guna: "Hunian / Permukiman", znt: "Rp 1.350.000 / m²", lsd: "NON_LSD", dx: 22, dy: -14, w: 28, h: 20 },
+            { nib: "11.10.08.08.00801", hak: "Tanah Kas Desa", luas: 2200, desa: "Trunuh", guna: "Pelayanan Desa & Sawah", znt: "Rp 1.250.000 / m²", lsd: "NON_LSD", dx: -20, dy: 14, w: 40, h: 28 },
+            { nib: "11.10.08.08.00802", hak: "SHM No. 00950", luas: 2520, desa: "Trunuh", guna: "Sawah Irigasi (LSD/LP2B)", znt: "Rp 630.000 / m²", lsd: "LSD", dx: 24, dy: -16, w: 46, h: 34 },
+            { nib: "11.10.08.09.00901", hak: "Hak Pakai No. 00031", luas: 1950, desa: "Jetis", guna: "Fasilitas Pendidikan", znt: "Rp 1.300.000 / m²", lsd: "NON_LSD", dx: -18, dy: 14, w: 38, h: 26 },
+            { nib: "11.10.08.09.00902", hak: "SHM No. 00988", luas: "2340", desa: "Jetis", guna: "Sawah Irigasi (LSD/LP2B)", znt: "Rp 620.000 / m²", lsd: "LSD", dx: 22, dy: -16, w: 44, h: 32 },
+            { nib: "11.10.08.10.01001", hak: "HGB No. 00509", luas: 1420, desa: "Sumberejo", guna: "Ekonomi & Usaha Lokal", znt: "Rp 1.650.000 / m²", lsd: "NON_LSD", dx: -20, dy: 14, w: 36, h: 26 },
+            { nib: "11.10.08.10.01002", hak: "SHM No. 01020", luas: 2280, desa: "Sumberejo", guna: "Pertanian & Kebun (LSD)", znt: "Rp 610.000 / m²", lsd: "LSD", dx: 22, dy: -16, w: 44, h: 32 }
+        ];
+
+        const parcelsData = {
+            type: "FeatureCollection",
+            features: parcelDefs.map((p, idx) => {
+                const v = getVillage(p.desa);
+                const [lng, lat] = offsetLngLat(v.lng, v.lat, p.dx, p.dy);
+                return {
+                    type: "Feature",
+                    properties: {
+                        id: `PRS-${String(idx + 1).padStart(2, '0')}`,
+                        nib: p.nib,
+                        status_hak: p.hak,
+                        luas_m2: Number(p.luas),
+                        desa: v.nama,
+                        penggunaan: p.guna,
+                        znt: p.znt,
+                        lsd_code: p.lsd,
+                        lng,
+                        lat
+                    },
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: makeRect(lng, lat, p.w, p.h, 0)
+                    }
+                };
+            })
+        };
+
         // =====================================================================
-        // B. INISIALISASI PETA & BASEMAP SWITCHER
+        // C. INISIALISASI MAPLIBRE GL JS & BASEMAP
         // =====================================================================
 
         const DEFAULT_VIEW = {
-            center: [110.5945, -7.7220],
-            zoom: 14.7,
-            pitch: 56,
-            bearing: -16
+            center: [110.6080, -7.7270],
+            zoom: 14.6,
+            pitch: 58,
+            bearing: -10
         };
 
         const basemapSources = {
+            satellite: {
+                tiles: [
+                    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                ],
+                attribution: "&copy; Esri World Imagery (Citra Satelit)"
+            },
             dark: {
                 tiles: [
                     "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
@@ -1086,18 +1219,12 @@
                 ],
                 attribution: "&copy; OpenStreetMap &copy; CARTO"
             },
-            satellite: {
+            osm: {
                 tiles: [
-                    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                    "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 ],
-                attribution: "&copy; Esri World Imagery"
-            },
-            voyager: {
-                tiles: [
-                    "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-                    "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png"
-                ],
-                attribution: "&copy; OpenStreetMap &copy; CARTO"
+                attribution: "&copy; OpenStreetMap contributors"
             }
         };
 
@@ -1109,9 +1236,9 @@
                 sources: {
                     "basemap-src": {
                         type: "raster",
-                        tiles: basemapSources.dark.tiles,
+                        tiles: basemapSources.satellite.tiles,
                         tileSize: 256,
-                        attribution: basemapSources.dark.attribution
+                        attribution: basemapSources.satellite.attribution
                     }
                 },
                 layers: [
@@ -1135,12 +1262,12 @@
         map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
         map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-right');
 
-        let currentHeightScale = 1.0;
+        let currentHeightScale = 1.4;
 
-        function getScaledBuildingsGeoJSON() {
+        function scaleGeoJSONHeight(fc) {
             return {
                 type: "FeatureCollection",
-                features: buildingsData.features.map(f => ({
+                features: fc.features.map(f => ({
                     ...f,
                     properties: {
                         ...f.properties,
@@ -1153,8 +1280,8 @@
         map.on('load', () => {
             map.setLight({
                 anchor: 'viewport',
-                color: '#e0f2fe',
-                intensity: 0.45,
+                color: '#f8fafc',
+                intensity: 0.55,
                 position: [1.5, 180, 45]
             });
 
@@ -1164,10 +1291,11 @@
             map.addSource('src-rivers', { type: 'geojson', data: riversData });
             map.addSource('src-roads', { type: 'geojson', data: roadsData });
             map.addSource('src-parcels', { type: 'geojson', data: parcelsData });
-            map.addSource('src-buildings', { type: 'geojson', data: getScaledBuildingsGeoJSON() });
-            map.addSource('src-poi', { type: 'geojson', data: poiData });
+            map.addSource('src-residential', { type: 'geojson', data: scaleGeoJSONHeight(residentialData) });
+            map.addSource('src-landmarks', { type: 'geojson', data: scaleGeoJSONHeight(landmarks3DData) });
+            map.addSource('src-landmarks-pts', { type: 'geojson', data: landmarksPointsData });
 
-            // 4. Tutupan Lahan
+            // Layer 5: Tutupan Lahan
             map.addLayer({
                 id: 'landcover-fill',
                 type: 'fill',
@@ -1176,17 +1304,16 @@
                     'fill-color': [
                         'match',
                         ['get', 'jenis'],
-                        'Sawah Irigasi / LP2B & LSD', '#059669',
-                        'Area Terbangun / Permukiman', '#2563eb',
-                        'Tegalan / Kebun', '#65a30d',
-                        'Ruang Terbuka Hijau / Pekarangan', '#0d9488',
+                        'Sawah / Pertanian', '#10b981',
+                        'Tegalan / Kebun', '#84cc16',
+                        'Ruang Terbuka Hijau', '#14b8a6',
                         '#334155'
                     ],
-                    'fill-opacity': 0.42
+                    'fill-opacity': 0.36
                 }
             });
 
-            // 1. Batas Administrasi
+            // Layer 1: Batas Administrasi
             map.addLayer({
                 id: 'admin-fill',
                 type: 'fill',
@@ -1200,30 +1327,13 @@
                 source: 'src-admin',
                 paint: {
                     'line-color': '#22d3ee',
-                    'line-width': ['case', ['==', ['get', 'tingkat'], 'Kecamatan'], 3, 1.7],
+                    'line-width': ['case', ['==', ['get', 'tingkat'], 'Kecamatan'], 3.2, 1.8],
                     'line-dasharray': [4, 3],
-                    'line-opacity': 0.90
-                }
-            });
-            map.addLayer({
-                id: 'admin-labels',
-                type: 'symbol',
-                source: 'src-village-labels',
-                layout: {
-                    'text-field': ['get', 'nama'],
-                    'text-size': 10,
-                    'text-letter-spacing': 0.06,
-                    'text-allow-overlap': false
-                },
-                paint: {
-                    'text-color': '#a5f3fc',
-                    'text-halo-color': '#070b14',
-                    'text-halo-width': 1.5,
-                    'text-opacity': 0.90
+                    'line-opacity': 0.95
                 }
             });
 
-            // 5. Sungai & Irigasi
+            // Layer 6: Sungai
             map.addLayer({
                 id: 'rivers-glow',
                 type: 'line',
@@ -1241,7 +1351,7 @@
                 }
             });
 
-            // 3. Jaringan Jalan
+            // Layer 4: Jaringan Jalan
             map.addLayer({
                 id: 'roads-casing',
                 type: 'line',
@@ -1256,25 +1366,20 @@
                 type: 'line',
                 source: 'src-roads',
                 paint: {
-                    'line-color': ['match', ['get', 'kelas'], 'Arteri', '#f59e0b', 'Kolektor', '#fbbf24', '#cbd5e1'],
-                    'line-width': ['match', ['get', 'kelas'], 'Arteri', 4.5, 'Kolektor', 2.8, 1.5],
+                    'line-color': ['match', ['get', 'kelas'], 'Arteri', '#f59e0b', 'Kolektor', '#fbbf24', '#e2e8f0'],
+                    'line-width': ['match', ['get', 'kelas'], 'Arteri', 4.5, 'Kolektor', 2.8, 1.6],
                     'line-opacity': 0.95
                 }
             });
 
-            // 6. Persil Bidang Tanah
+            // Layer 7: Persil Bidang Tanah
             map.addLayer({
                 id: 'parcels-fill',
                 type: 'fill',
                 source: 'src-parcels',
                 paint: {
-                    'fill-color': [
-                        'match',
-                        ['get', 'lsd_code'],
-                        'LSD', '#10b981',
-                        '#eab308'
-                    ],
-                    'fill-opacity': 0.24
+                    'fill-color': ['match', ['get', 'lsd_code'], 'LSD', '#10b981', '#eab308'],
+                    'fill-opacity': 0.22
                 }
             });
             map.addLayer({
@@ -1283,225 +1388,380 @@
                 source: 'src-parcels',
                 paint: {
                     'line-color': '#facc15',
-                    'line-width': 1.6,
+                    'line-width': 1.7,
                     'line-opacity': 0.85
                 }
             });
 
-            // 2. Bangunan 3D
+            // Layer 2: Rumah & Permukiman 3D (Warna terakota/persik hangat merata)
             map.addLayer({
-                id: 'buildings-extrusion',
+                id: 'residential-extrusion',
                 type: 'fill-extrusion',
-                source: 'src-buildings',
+                source: 'src-residential',
                 paint: {
-                    'fill-extrusion-color': [
-                        'match',
-                        ['get', 'fungsi'],
-                        'Fasilitas Kesehatan', '#06b6d4',
-                        'Fasilitas Publik', '#8b5cf6',
-                        'Komersial / Pertokoan', '#f59e0b',
-                        '#3b82f6'
-                    ],
+                    'fill-extrusion-color': '#fb923c',
                     'fill-extrusion-height': ['get', 'tinggi_tampil'],
                     'fill-extrusion-base': 0,
-                    'fill-extrusion-opacity': 0.88,
+                    'fill-extrusion-opacity': 0.92,
                     'fill-extrusion-vertical-gradient': true
                 }
             });
 
-            // 7. Fasilitas Umum
+            // Layer 3: Tempat Penting & Layanan 3D (Tinggi menonjol, warna berbeda per kategori)
             map.addLayer({
-                id: 'poi-halo',
-                type: 'circle',
-                source: 'src-poi',
-                paint: { 'circle-radius': 13, 'circle-color': ['get', 'warna'], 'circle-opacity': 0.28, 'circle-blur': 0.4 }
-            });
-            map.addLayer({
-                id: 'poi-circle',
-                type: 'circle',
-                source: 'src-poi',
+                id: 'landmarks-extrusion',
+                type: 'fill-extrusion',
+                source: 'src-landmarks',
                 paint: {
-                    'circle-radius': 6.5,
-                    'circle-color': ['get', 'warna'],
-                    'circle-stroke-width': 2,
-                    'circle-stroke-color': '#ffffff',
-                    'circle-opacity': 1
+                    'fill-extrusion-color': ['get', 'warna'],
+                    'fill-extrusion-height': ['get', 'tinggi_tampil'],
+                    'fill-extrusion-base': 0,
+                    'fill-extrusion-opacity': 0.96,
+                    'fill-extrusion-vertical-gradient': true
                 }
             });
 
-            const pickableLayers = ['poi-circle', 'buildings-extrusion', 'parcels-fill'];
-            pickableLayers.forEach(lid => {
+            // Label & Penanda Tempat Penting 3D
+            map.addLayer({
+                id: 'landmarks-circle',
+                type: 'circle',
+                source: 'src-landmarks-pts',
+                paint: {
+                    'circle-radius': 6,
+                    'circle-color': ['get', 'warna'],
+                    'circle-stroke-width': 2,
+                    'circle-stroke-color': '#ffffff',
+                    'circle-opacity': 0.96
+                }
+            });
+            map.addLayer({
+                id: 'landmarks-labels',
+                type: 'symbol',
+                source: 'src-landmarks-pts',
+                layout: {
+                    'text-field': ['get', 'nama'],
+                    'text-size': 10.5,
+                    'text-offset': [0, -1.3],
+                    'text-anchor': 'bottom',
+                    'text-allow-overlap': false
+                },
+                paint: {
+                    'text-color': '#ffffff',
+                    'text-halo-color': '#070b14',
+                    'text-halo-width': 2.0,
+                    'text-opacity': 0.96
+                }
+            });
+
+            // Label 10 Desa/Kelurahan
+            map.addLayer({
+                id: 'admin-labels',
+                type: 'symbol',
+                source: 'src-village-labels',
+                layout: {
+                    'text-field': ['get', 'nama'],
+                    'text-size': 11,
+                    'text-letter-spacing': 0.05,
+                    'text-allow-overlap': true
+                },
+                paint: {
+                    'text-color': '#fef08a',
+                    'text-halo-color': '#070b14',
+                    'text-halo-width': 2.0,
+                    'text-opacity': 0.95
+                }
+            });
+
+            const clickableLayers = ['landmarks-circle', 'landmarks-extrusion', 'residential-extrusion', 'parcels-fill', 'admin-labels'];
+            clickableLayers.forEach(lid => {
                 map.on('mouseenter', lid, () => { map.getCanvas().style.cursor = 'pointer'; });
                 map.on('mouseleave', lid, () => { map.getCanvas().style.cursor = ''; });
             });
 
             map.on('click', (e) => {
-                const hits = map.queryRenderedFeatures(e.point, { layers: pickableLayers });
+                const hits = map.queryRenderedFeatures(e.point, { layers: clickableLayers });
                 if (!hits.length) return;
                 const hit = hits[0];
-                inspectFeature(hit.layer.id, hit.properties, e.lngLat, true);
+                if (hit.layer.id === 'admin-labels') {
+                    focusVillage(hit.properties.desa, true);
+                    return;
+                }
+                handleObjectClick(hit.layer.id, hit.properties, e.lngLat);
             });
         });
 
         // =====================================================================
-        // C. INSPECTOR DETAIL & POPUP KAMERA
+        // D. PANEL KEBUTUHAN WARGA, INSPECTOR & FLYTO 3D
         // =====================================================================
 
+        const needsListEl = document.getElementById('needsList');
+        const needDetailBox = document.getElementById('needDetailBox');
+        const needDetailBadge = document.getElementById('needDetailBadge');
+        const poiCountBadge = document.getElementById('poiCountBadge');
         const inspectorBadge = document.getElementById('inspectorBadge');
         const inspectorContent = document.getElementById('inspectorContent');
 
-        function inspectFeature(layerId, props, lngLat, openPopup = false) {
-            const targetLng = Number(props.lng || lngLat.lng);
-            const targetLat = Number(props.lat || lngLat.lat);
+        let activeNeedCategory = 'ALL';
 
-            let badgeText = 'Objek';
-            let badgeClass = 'bg-slate-800 text-slate-300';
-            let cardHtml = '';
-            let popupHtml = '';
+        function flyTo3D(lng, lat, zoom = 17.2, pitch = 62, bearing = -12) {
+            stopOrbit();
+            map.flyTo({
+                center: [Number(lng), Number(lat)],
+                zoom,
+                pitch,
+                bearing,
+                speed: 1.25
+            });
+        }
 
-            if (layerId === 'parcels-fill') {
-                badgeText = 'Persil Tanah';
-                badgeClass = 'bg-amber-500/20 text-amber-300 border border-amber-500/30';
-                const isLsd = props.lsd_code === 'LSD';
+        function showNeedDetail(props, shouldFly = false) {
+            const lng = Number(props.lng);
+            const lat = Number(props.lat);
+            needDetailBadge.textContent = props.kategori || 'Tempat Penting';
+            needDetailBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
 
-                cardHtml = `
-                    <div class="space-y-2 text-slate-200">
-                        <div class="font-mono text-xs font-bold text-amber-300">NIB ${props.nib}</div>
-                        <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-surface-900/90 p-2 rounded-xl border border-slate-800">
-                            <div><span class="text-slate-400 block">Status Hak</span><strong class="text-emerald-300">${props.status_hak}</strong></div>
-                            <div><span class="text-slate-400 block">Luas Bidang</span><strong>${Number(props.luas_m2).toLocaleString('id-ID')} m&sup2;</strong></div>
-                            <div><span class="text-slate-400 block">Status LSD/LP2B</span><strong class="${isLsd ? 'text-emerald-300' : 'text-slate-200'}">${props.status_lsd}</strong></div>
-                            <div><span class="text-slate-400 block">ZNT</span><strong class="font-mono text-amber-300">${props.znt}</strong></div>
-                        </div>
-                        <div class="text-[11px] space-y-1">
-                            <div><span class="text-slate-400">Penggunaan:</span> <span class="text-cyan-300 font-medium">${props.penggunaan}</span></div>
-                            <div><span class="text-slate-400">Pemegang Hak:</span> <span>${props.pemegang_hak}</span></div>
-                            <div><span class="text-slate-400">Wilayah:</span> <span>${props.desa}, Kec. Klaten Selatan</span></div>
-                        </div>
-                        <button type="button" id="btnFlyInspected" class="mt-1 w-full py-2 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                            <span>Terbangkan Kamera ke Lokasi</span>
-                        </button>
+            needDetailBox.innerHTML = `
+                <div class="space-y-2 text-slate-200">
+                    <div class="flex items-start gap-2">
+                        <span class="w-3 h-3 rounded-full mt-1 shrink-0" style="background:${props.warna || '#06b6d4'}"></span>
+                        <div class="text-xs font-bold text-white leading-snug">${props.nama}</div>
                     </div>
-                `;
-
-                popupHtml = `
-                    <div class="p-3 text-xs">
-                        <div class="font-mono font-bold text-amber-300 mb-1">NIB ${props.nib}</div>
-                        <div class="text-slate-200 font-semibold">${props.status_hak} &bull; ${Number(props.luas_m2).toLocaleString('id-ID')} m&sup2;</div>
-                        <div class="text-[11px] text-slate-300 mt-1">${props.status_lsd}</div>
-                        <div class="text-[11px] text-cyan-300 mt-0.5">ZNT: ${props.znt}</div>
-                        <div class="text-[11px] text-slate-400 mt-1">${props.penggunaan} (${props.desa})</div>
+                    <div class="text-[11px] space-y-1 bg-surface-900/90 p-2.5 rounded-xl border border-slate-800">
+                        <div><span class="text-slate-400">Alamat / Desa:</span> <strong class="text-amber-300">${props.alamat || props.desa + ', Klaten Selatan'}</strong></div>
+                        <div><span class="text-slate-400">Jenis Layanan:</span> <span class="text-cyan-300">${props.layanan || props.kategori}</span></div>
+                        <div><span class="text-slate-400">Jam / Operasional:</span> <span>${props.jam || 'Layanan Harian'}</span></div>
+                        <div><span class="text-slate-400">Tinggi 3D:</span> <span class="font-mono text-emerald-300">${props.tinggi_tampil || props.tinggi_dasar} m</span></div>
                     </div>
-                `;
-            } else if (layerId === 'buildings-extrusion') {
-                badgeText = 'Bangunan 3D';
-                badgeClass = 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
-
-                cardHtml = `
-                    <div class="space-y-2 text-slate-200">
-                        <div class="text-xs font-bold text-white">${props.nama}</div>
-                        <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-surface-900/90 p-2 rounded-xl border border-slate-800">
-                            <div><span class="text-slate-400 block">Tinggi 3D</span><strong class="text-cyan-300">${props.tinggi_tampil} m</strong></div>
-                            <div><span class="text-slate-400 block">Jumlah Lantai</span><strong class="text-amber-300">${props.lantai} Lantai</strong></div>
-                        </div>
-                        <div class="text-[11px] space-y-1">
-                            <div><span class="text-slate-400">Fungsi:</span> <span class="text-slate-100">${props.fungsi}</span></div>
-                            <div><span class="text-slate-400">Wilayah:</span> <span>${props.desa}, Kec. Klaten Selatan</span></div>
-                        </div>
-                        <button type="button" id="btnFlyInspected" class="mt-1 w-full py-2 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                            <span>Terbangkan Kamera ke Lokasi</span>
-                        </button>
-                    </div>
-                `;
-
-                popupHtml = `
-                    <div class="p-3 text-xs">
-                        <div class="font-bold text-white mb-1">${props.nama}</div>
-                        <div class="text-[11px] text-cyan-300">${props.fungsi} &bull; ${props.tinggi_tampil} m (${props.lantai} lt)</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">${props.desa}, Klaten Selatan</div>
-                    </div>
-                `;
-            } else {
-                badgeText = 'Fasilitas Umum';
-                badgeClass = 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
-
-                cardHtml = `
-                    <div class="space-y-2 text-slate-200">
-                        <div class="text-xs font-bold text-white">${props.nama}</div>
-                        <div class="text-[11px] space-y-1">
-                            <div><span class="text-slate-400">Kategori:</span> <span class="text-cyan-300 font-medium">${props.kategori}</span></div>
-                            <div><span class="text-slate-400">Operasional:</span> <span>${props.operasional}</span></div>
-                            <div><span class="text-slate-400">Alamat:</span> <span>${props.alamat}</span></div>
-                        </div>
-                        <button type="button" id="btnFlyInspected" class="mt-1 w-full py-2 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-                            <span>Terbangkan Kamera ke Lokasi</span>
-                        </button>
-                    </div>
-                `;
-
-                popupHtml = `
-                    <div class="p-3 text-xs">
-                        <div class="font-bold text-white mb-1">${props.nama}</div>
-                        <div class="text-[11px] text-cyan-300">${props.kategori}</div>
-                        <div class="text-[11px] text-slate-300 mt-1">${props.alamat}</div>
-                    </div>
-                `;
-            }
-
-            inspectorBadge.textContent = badgeText;
-            inspectorBadge.className = `text-[10px] font-mono px-2 py-0.5 rounded-md ${badgeClass}`;
-            inspectorContent.innerHTML = cardHtml;
+                    <button type="button" id="btnFlyNeed" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-500/25 to-emerald-500/25 hover:from-cyan-500/35 hover:to-emerald-500/35 border border-cyan-400/45 text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                        <span>Terbangkan ke Lokasi</span>
+                    </button>
+                </div>
+            `;
             lucide.createIcons();
 
-            const flyAction = () => {
-                stopOrbit();
-                map.flyTo({
-                    center: [targetLng, targetLat],
-                    zoom: 17.3,
-                    pitch: 60,
-                    bearing: -10,
-                    speed: 1.2
+            const flyBtn = document.getElementById('btnFlyNeed');
+            if (flyBtn) {
+                flyBtn.addEventListener('click', () => {
+                    flyTo3D(lng, lat);
+                    showToast(`Menuju ${props.nama}`);
                 });
-            };
-
-            const flyBtn = document.getElementById('btnFlyInspected');
-            if (flyBtn) flyBtn.addEventListener('click', flyAction);
-
-            if (!openPopup) {
-                switchDrawerTab('inspector');
-                flyAction();
             }
 
-            if (openPopup) {
+            if (shouldFly) {
+                switchDrawerTab('needs');
+                flyTo3D(lng, lat);
+            }
+        }
+
+        function renderNeedsList() {
+            const items = landmarks3DData.features
+                .map(f => f.properties)
+                .filter(p => activeNeedCategory === 'ALL' || p.kategori === activeNeedCategory);
+
+            poiCountBadge.textContent = `${items.length} Lokasi`;
+
+            needsListEl.innerHTML = items.map((p, idx) => `
+                <button type="button" data-need-idx="${idx}" class="need-item w-full p-2.5 rounded-xl bg-surface-850/85 hover:bg-surface-800 border border-slate-800 hover:border-cyan-500/40 text-left transition flex items-start justify-between gap-2 cursor-pointer">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.warna}"></span>
+                            <span class="text-xs font-semibold text-white truncate">${p.nama}</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-0.5 pl-4 truncate">${p.desa} &bull; ${p.kategori}</div>
+                    </div>
+                    <span class="text-[10px] font-mono text-cyan-300 shrink-0">3D &rarr;</span>
+                </button>
+            `).join('');
+
+            needsListEl.querySelectorAll('.need-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const chosen = items[Number(btn.dataset.needIdx)];
+                    showNeedDetail(chosen, true);
+                    new maplibregl.Popup({ offset: 12, maxWidth: '310px' })
+                        .setLngLat([chosen.lng, chosen.lat])
+                        .setHTML(`
+                            <div class="p-3 text-xs">
+                                <div class="font-bold text-white mb-0.5">${chosen.nama}</div>
+                                <div class="text-[11px] text-cyan-300">${chosen.kategori} &bull; ${chosen.desa}</div>
+                                <div class="text-[11px] text-slate-300 mt-1">${chosen.layanan}</div>
+                                <div class="text-[10px] text-amber-300 mt-1">${chosen.jam}</div>
+                            </div>
+                        `)
+                        .addTo(map);
+                });
+            });
+        }
+
+        document.querySelectorAll('.need-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeNeedCategory = btn.dataset.needCat;
+                document.querySelectorAll('.need-cat-btn').forEach(b => {
+                    b.className = "need-cat-btn px-2.5 py-1 rounded-lg bg-surface-850 border border-slate-700/80 text-slate-300 hover:border-cyan-400/50 text-[11px] font-medium cursor-pointer";
+                });
+                btn.className = "need-cat-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[11px] font-semibold cursor-pointer";
+                renderNeedsList();
+
+                const filterExpr = activeNeedCategory === 'ALL' ? null : ['==', ['get', 'kategori'], activeNeedCategory];
+                if (map.getLayer('landmarks-extrusion')) map.setFilter('landmarks-extrusion', filterExpr);
+                if (map.getLayer('landmarks-circle')) map.setFilter('landmarks-circle', filterExpr);
+                if (map.getLayer('landmarks-labels')) map.setFilter('landmarks-labels', filterExpr);
+            });
+        });
+
+        renderNeedsList();
+
+        function handleObjectClick(layerId, props, lngLat) {
+            const lng = Number(props.lng || lngLat.lng);
+            const lat = Number(props.lat || lngLat.lat);
+
+            if (layerId === 'landmarks-circle' || layerId === 'landmarks-extrusion') {
+                showNeedDetail({ ...props, lng, lat }, false);
                 new maplibregl.Popup({ offset: 12, maxWidth: '310px' })
-                    .setLngLat([targetLng, targetLat])
-                    .setHTML(popupHtml)
+                    .setLngLat([lng, lat])
+                    .setHTML(`
+                        <div class="p-3 text-xs">
+                            <div class="font-bold text-white mb-0.5">${props.nama}</div>
+                            <div class="text-[11px] text-cyan-300">${props.kategori} &bull; ${props.desa}</div>
+                            <div class="text-[11px] text-slate-300 mt-1">${props.layanan}</div>
+                            <div class="text-[10px] text-amber-300 mt-1">${props.jam}</div>
+                        </div>
+                    `)
+                    .addTo(map);
+                return;
+            }
+
+            if (layerId === 'residential-extrusion') {
+                inspectorBadge.textContent = 'Rumah 3D';
+                inspectorBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-orange-500/20 text-orange-300 border border-orange-500/30';
+                inspectorContent.innerHTML = `
+                    <div class="space-y-1.5 text-slate-200">
+                        <div class="text-xs font-bold text-orange-300">${props.nama}</div>
+                        <div class="text-[11px]">Kategori: <strong>${props.kategori}</strong></div>
+                        <div class="text-[11px]">Wilayah: <strong>Desa/Kel. ${props.desa}</strong>, Klaten Selatan</div>
+                        <div class="text-[11px]">Tinggi Ekstrusi 3D: <span class="font-mono text-cyan-300">${props.tinggi_tampil} m</span></div>
+                        <button type="button" id="btnFlyObj" class="mt-1 w-full py-1.5 px-3 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/40 text-orange-200 font-semibold text-xs cursor-pointer">
+                            Terbangkan ke Lokasi
+                        </button>
+                    </div>
+                `;
+                document.getElementById('btnFlyObj').addEventListener('click', () => flyTo3D(lng, lat));
+                new maplibregl.Popup({ offset: 10, maxWidth: '280px' })
+                    .setLngLat([lng, lat])
+                    .setHTML(`
+                        <div class="p-3 text-xs">
+                            <div class="font-bold text-orange-300">${props.nama}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">Desa/Kel. ${props.desa} &bull; ${props.tinggi_tampil} m</div>
+                        </div>
+                    `)
+                    .addTo(map);
+                return;
+            }
+
+            if (layerId === 'parcels-fill') {
+                inspectorBadge.textContent = 'Persil Tanah';
+                inspectorBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                inspectorContent.innerHTML = `
+                    <div class="space-y-1.5 text-slate-200">
+                        <div class="font-mono text-xs font-bold text-amber-300">NIB ${props.nib}</div>
+                        <div class="text-[11px] space-y-0.5 bg-surface-900/90 p-2 rounded-xl border border-slate-800">
+                            <div><span class="text-slate-400">Status Hak:</span> <strong class="text-emerald-300">${props.status_hak}</strong></div>
+                            <div><span class="text-slate-400">Luas:</span> <strong>${Number(props.luas_m2).toLocaleString('id-ID')} m&sup2;</strong></div>
+                            <div><span class="text-slate-400">Desa:</span> <strong>${props.desa}</strong></div>
+                            <div><span class="text-slate-400">Penggunaan:</span> <span class="text-cyan-300">${props.penggunaan}</span></div>
+                            <div><span class="text-slate-400">Zona Nilai Tanah:</span> <span class="font-mono text-amber-300">${props.znt}</span></div>
+                        </div>
+                        <button type="button" id="btnFlyObj" class="w-full py-1.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-semibold text-xs cursor-pointer">
+                            Terbangkan ke Persil
+                        </button>
+                    </div>
+                `;
+                document.getElementById('btnFlyObj').addEventListener('click', () => flyTo3D(lng, lat));
+                new maplibregl.Popup({ offset: 10, maxWidth: '300px' })
+                    .setLngLat([lng, lat])
+                    .setHTML(`
+                        <div class="p-3 text-xs">
+                            <div class="font-mono font-bold text-amber-300">NIB ${props.nib}</div>
+                            <div class="text-[11px] text-emerald-300 mt-0.5">${props.status_hak} &bull; ${Number(props.luas_m2).toLocaleString('id-ID')} m&sup2;</div>
+                            <div class="text-[11px] text-slate-300 mt-1">${props.penggunaan} (${props.desa})</div>
+                            <div class="text-[11px] text-cyan-300 mt-0.5">ZNT: ${props.znt}</div>
+                        </div>
+                    `)
                     .addTo(map);
             }
         }
 
+        // Render 10 Desa/Kelurahan
+        const villageGrid = document.getElementById('villageGrid');
+        villageGrid.innerHTML = VILLAGES_10.map(v => `
+            <button type="button" data-vname="${v.nama}" class="v-btn p-2 rounded-xl bg-surface-850/85 hover:bg-surface-800 border border-slate-800 hover:border-cyan-400/40 text-left transition cursor-pointer">
+                <div class="text-xs font-semibold text-white truncate">${v.nama}</div>
+                <div class="text-[9px] font-mono text-cyan-300/85 truncate">${v.lat.toFixed(4)}, ${v.lng.toFixed(4)}</div>
+            </button>
+        `).join('');
+
+        function focusVillage(vName, shouldFly = true) {
+            const v = getVillage(vName);
+            const resCount = residentialData.features.filter(f => f.properties.desa === v.nama).length;
+            const poiCount = landmarks3DData.features.filter(f => f.properties.desa === v.nama).length;
+            const prcCount = parcelsData.features.filter(f => f.properties.desa === v.nama).length;
+
+            inspectorBadge.textContent = v.zona;
+            inspectorBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+            inspectorContent.innerHTML = `
+                <div class="space-y-1.5 text-slate-200">
+                    <div class="text-xs font-bold text-amber-300">${v.label}</div>
+                    <div class="text-[11px] text-slate-300">Sabuk Wilayah: <strong>${v.zona}</strong></div>
+                    <div class="font-mono text-[10px] bg-surface-900 p-2 rounded-xl border border-slate-800 text-cyan-300">
+                        Lat: ${v.lat.toFixed(4)}&deg; &bull; Lon: ${v.lng.toFixed(4)}&deg;
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 text-center text-[10px]">
+                        <div class="p-1.5 rounded-lg bg-surface-900 border border-slate-800"><span class="text-slate-400 block">Rumah 3D</span><strong class="text-orange-300">${resCount}</strong></div>
+                        <div class="p-1.5 rounded-lg bg-surface-900 border border-slate-800"><span class="text-slate-400 block">Penting 3D</span><strong class="text-cyan-300">${poiCount}</strong></div>
+                        <div class="p-1.5 rounded-lg bg-surface-900 border border-slate-800"><span class="text-slate-400 block">Persil</span><strong class="text-amber-300">${prcCount}</strong></div>
+                    </div>
+                </div>
+            `;
+
+            if (shouldFly) {
+                flyTo3D(v.lng, v.lat, 16.2, 60, -10);
+                new maplibregl.Popup({ offset: 10, maxWidth: '270px' })
+                    .setLngLat([v.lng, v.lat])
+                    .setHTML(`
+                        <div class="p-3 text-xs">
+                            <div class="font-bold text-amber-300">${v.label}</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">${v.zona}, Klaten Selatan</div>
+                            <div class="font-mono text-[10px] text-cyan-300 mt-1">${v.lat.toFixed(4)}&deg;, ${v.lng.toFixed(4)}&deg;</div>
+                        </div>
+                    `)
+                    .addTo(map);
+                showToast(`Lokasi: ${v.label}`);
+            }
+        }
+
+        villageGrid.querySelectorAll('.v-btn').forEach(btn => {
+            btn.addEventListener('click', () => focusVillage(btn.dataset.vname, true));
+        });
+
         // =====================================================================
-        // D. KONTROL LAYER, FILTER PERSIL, PENCARIAN, KAMERA 3D & BASEMAP
+        // E. KONTROL LAYER, PENCARIAN, KAMERA 3D & BASEMAP
         // =====================================================================
 
-        const layerMap = {
+        const layerGroups = {
             admin: ['admin-fill', 'admin-line', 'admin-labels'],
-            buildings: ['buildings-extrusion'],
+            residential: ['residential-extrusion'],
+            landmarks: ['landmarks-extrusion', 'landmarks-circle', 'landmarks-labels'],
             roads: ['roads-casing', 'roads-line'],
             landcover: ['landcover-fill'],
             rivers: ['rivers-glow', 'rivers-line'],
-            parcels: ['parcels-fill', 'parcels-line'],
-            poi: ['poi-halo', 'poi-circle']
+            parcels: ['parcels-fill', 'parcels-line']
         };
 
         document.querySelectorAll('.layer-chk').forEach(chk => {
             chk.addEventListener('change', (e) => {
                 const key = e.target.dataset.layerToggle;
                 const vis = e.target.checked ? 'visible' : 'none';
-                (layerMap[key] || []).forEach(id => {
+                (layerGroups[key] || []).forEach(id => {
                     if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
                 });
             });
@@ -1518,8 +1778,12 @@
                 if (key === 'admin') {
                     map.setPaintProperty('admin-line', 'line-opacity', val);
                     map.setPaintProperty('admin-labels', 'text-opacity', val);
-                } else if (key === 'buildings') {
-                    map.setPaintProperty('buildings-extrusion', 'fill-extrusion-opacity', val);
+                } else if (key === 'residential') {
+                    map.setPaintProperty('residential-extrusion', 'fill-extrusion-opacity', val);
+                } else if (key === 'landmarks') {
+                    map.setPaintProperty('landmarks-extrusion', 'fill-extrusion-opacity', val);
+                    map.setPaintProperty('landmarks-circle', 'circle-opacity', val);
+                    map.setPaintProperty('landmarks-labels', 'text-opacity', val);
                 } else if (key === 'roads') {
                     map.setPaintProperty('roads-line', 'line-opacity', val);
                 } else if (key === 'landcover') {
@@ -1529,10 +1793,7 @@
                     map.setPaintProperty('rivers-glow', 'line-opacity', val * 0.5);
                 } else if (key === 'parcels') {
                     map.setPaintProperty('parcels-line', 'line-opacity', val);
-                    map.setPaintProperty('parcels-fill', 'fill-opacity', val * 0.28);
-                } else if (key === 'poi') {
-                    map.setPaintProperty('poi-circle', 'circle-opacity', val);
-                    map.setPaintProperty('poi-halo', 'circle-opacity', val * 0.28);
+                    map.setPaintProperty('parcels-fill', 'fill-opacity', val * 0.25);
                 }
             });
         });
@@ -1555,18 +1816,14 @@
                 });
                 btn.className = "parcel-filter-btn py-1 px-1.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[10px] font-semibold cursor-pointer";
 
-                const filterExpr = mode === 'ALL' ? null : ['==', ['get', 'lsd_code'], mode];
-                map.setFilter('parcels-fill', filterExpr);
-                map.setFilter('parcels-line', filterExpr);
-
-                const count = mode === 'ALL'
-                    ? parcelsData.features.length
-                    : parcelsData.features.filter(f => f.properties.lsd_code === mode).length;
-                document.getElementById('visibleParcelCount').textContent = `${count} Bidang`;
+                const expr = mode === 'ALL' ? null : ['==', ['get', 'lsd_code'], mode];
+                map.setFilter('parcels-fill', expr);
+                map.setFilter('parcels-line', expr);
                 showToast(`Filter persil: ${btn.textContent}`);
             });
         });
 
+        // Pencarian NIB, Desa, Tempat Penting & Rumah 3D
         const searchBox = document.getElementById('searchBox');
         const searchResults = document.getElementById('searchResults');
         const btnClearSearch = document.getElementById('btnClearSearch');
@@ -1580,52 +1837,66 @@
             }
             btnClearSearch.classList.remove('hidden');
 
-            const list = [];
-            poiData.features.forEach(f => {
+            const results = [];
+
+            VILLAGES_10.forEach(v => {
+                if (v.nama.toLowerCase().includes(q) || v.zona.toLowerCase().includes(q)) {
+                    results.push({
+                        tag: 'DESA',
+                        tagCls: 'bg-cyan-500/20 text-cyan-300',
+                        title: v.label,
+                        sub: `${v.zona} (${v.lat.toFixed(4)}, ${v.lng.toFixed(4)})`,
+                        action: () => focusVillage(v.nama, true)
+                    });
+                }
+            });
+
+            landmarks3DData.features.forEach(f => {
                 const p = f.properties;
                 if (p.nama.toLowerCase().includes(q) || p.desa.toLowerCase().includes(q) || p.kategori.toLowerCase().includes(q)) {
-                    list.push({
-                        tag: 'POI',
-                        tagCls: 'bg-rose-500/20 text-rose-300',
+                    results.push({
+                        tag: '3D POI',
+                        tagCls: 'bg-emerald-500/20 text-emerald-300',
                         title: p.nama,
                         sub: `${p.desa} • ${p.kategori}`,
-                        layerId: 'poi-circle',
-                        props: { ...p, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }
+                        action: () => showNeedDetail(p, true)
                     });
                 }
             });
 
             parcelsData.features.forEach(f => {
                 const p = f.properties;
-                if (p.nib.toLowerCase().includes(q) || p.desa.toLowerCase().includes(q) || p.pemegang_hak.toLowerCase().includes(q) || p.status_hak.toLowerCase().includes(q)) {
-                    list.push({
+                if (p.nib.toLowerCase().includes(q) || p.desa.toLowerCase().includes(q) || p.penggunaan.toLowerCase().includes(q)) {
+                    results.push({
                         tag: 'NIB',
                         tagCls: 'bg-amber-500/20 text-amber-300',
                         title: `NIB ${p.nib}`,
                         sub: `${p.desa} • ${p.status_hak}`,
-                        layerId: 'parcels-fill',
-                        props: p
+                        action: () => {
+                            switchDrawerTab('inspector');
+                            handleObjectClick('parcels-fill', p, { lng: p.lng, lat: p.lat });
+                            flyTo3D(p.lng, p.lat);
+                        }
                     });
                 }
             });
 
-            if (!list.length) {
+            if (!results.length) {
                 searchResults.innerHTML = `<div class="p-2.5 text-slate-400 text-center">Tidak ada hasil cocok</div>`;
             } else {
-                searchResults.innerHTML = list.slice(0, 8).map((item, idx) => `
-                    <button type="button" data-search-idx="${idx}" class="search-row w-full p-2 text-left hover:bg-surface-850 flex items-center justify-between gap-2 cursor-pointer">
+                searchResults.innerHTML = results.slice(0, 8).map((r, i) => `
+                    <button type="button" data-sidx="${i}" class="s-row w-full p-2 text-left hover:bg-surface-850 flex items-center justify-between gap-2 cursor-pointer">
                         <div class="min-w-0">
-                            <div class="font-semibold text-slate-100 truncate">${item.title}</div>
-                            <div class="text-[10px] text-slate-400 truncate">${item.sub}</div>
+                            <div class="font-semibold text-slate-100 truncate">${r.title}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${r.sub}</div>
                         </div>
-                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${item.tagCls}">${item.tag}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${r.tagCls}">${r.tag}</span>
                     </button>
                 `).join('');
 
-                searchResults.querySelectorAll('.search-row').forEach(btn => {
+                searchResults.querySelectorAll('.s-row').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        const chosen = list[Number(btn.dataset.searchIdx)];
-                        inspectFeature(chosen.layerId, chosen.props, { lng: chosen.props.lng, lat: chosen.props.lat }, true);
+                        results[Number(btn.dataset.sidx)].action();
                         searchResults.classList.add('hidden');
                     });
                 });
@@ -1639,16 +1910,7 @@
             btnClearSearch.classList.add('hidden');
         });
 
-        document.querySelectorAll('.poi-jump').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const name = btn.dataset.poiFocus;
-                const found = poiData.features.find(f => f.properties.nama === name);
-                if (!found) return;
-                const [lng, lat] = found.geometry.coordinates;
-                inspectFeature('poi-circle', { ...found.properties, lng, lat }, { lng, lat }, true);
-            });
-        });
-
+        // Kontrol 3D & Basemap
         const sliderPitch = document.getElementById('sliderPitch');
         const sliderBearing = document.getElementById('sliderBearing');
         const sliderHeightScale = document.getElementById('sliderHeightScale');
@@ -1669,14 +1931,16 @@
         sliderHeightScale.addEventListener('input', (e) => {
             currentHeightScale = Number(e.target.value);
             document.getElementById('lblHeightScale').textContent = `${currentHeightScale.toFixed(1)}x`;
-            const src = map.getSource('src-buildings');
-            if (src) src.setData(getScaledBuildingsGeoJSON());
+            const srcRes = map.getSource('src-residential');
+            const srcLnd = map.getSource('src-landmarks');
+            if (srcRes) srcRes.setData(scaleGeoJSONHeight(residentialData));
+            if (srcLnd) srcLnd.setData(scaleGeoJSONHeight(landmarks3DData));
         });
 
         document.getElementById('btnResetCamera').addEventListener('click', () => {
             stopOrbit();
             map.flyTo({ ...DEFAULT_VIEW, speed: 1.2 });
-            showToast('Pandangan 3D direset ke Klaten Selatan');
+            showToast('Pandangan 3D direset ke pusat Klaten Selatan');
         });
 
         let orbitActive = false;
@@ -1703,7 +1967,7 @@
                 showToast('Orbit 3D dihentikan');
             } else {
                 orbitActive = true;
-                if (map.getPitch() < 25) map.easeTo({ pitch: 56, duration: 500 });
+                if (map.getPitch() < 25) map.easeTo({ pitch: 58, duration: 500 });
                 orbitIcon.classList.add('animate-spin');
                 btnOrbit3D.classList.add('bg-cyan-500/25', 'border-cyan-400/50');
                 stepOrbit();
@@ -1745,20 +2009,24 @@
         });
 
         // =====================================================================
-        // E. NAVIGASI TAB DRAWER, LEGENDA, TELEMETRI & SPLASH SCREEN
+        // F. TAB DRAWER, LEGENDA, TELEMETRI & SPLASH SCREEN
         // =====================================================================
 
         const rightDrawer = document.getElementById('rightDrawer');
+        const viewNeeds = document.getElementById('viewNeeds');
         const viewLayers = document.getElementById('viewLayers');
         const viewInspector = document.getElementById('viewInspector');
         const view3D = document.getElementById('view3D');
 
+        const tabNeedsBtn = document.getElementById('tabNeedsBtn');
         const tabLayerBtn = document.getElementById('tabLayerBtn');
         const tabInspectorBtn = document.getElementById('tabInspectorBtn');
         const tabView3DBtn = document.getElementById('tabView3DBtn');
 
         function switchDrawerTab(tab) {
             rightDrawer.classList.remove('hidden');
+            viewNeeds.classList.toggle('hidden', tab !== 'needs');
+            viewNeeds.classList.toggle('flex', tab === 'needs');
             viewLayers.classList.toggle('hidden', tab !== 'layers');
             viewLayers.classList.toggle('flex', tab === 'layers');
             viewInspector.classList.toggle('hidden', tab !== 'inspector');
@@ -1766,18 +2034,22 @@
             view3D.classList.toggle('hidden', tab !== '3d');
             view3D.classList.toggle('flex', tab === '3d');
 
-            const inactiveCls = "px-3 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer";
+            const baseCls = "px-2.5 py-2 rounded-xl hover:bg-surface-800 text-slate-300 border border-transparent text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer";
+            tabNeedsBtn.className = tab === 'needs'
+                ? "px-2.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                : baseCls;
             tabLayerBtn.className = tab === 'layers'
-                ? "px-3 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-                : inactiveCls;
+                ? "px-2.5 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                : baseCls;
             tabInspectorBtn.className = tab === 'inspector'
-                ? "px-3 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-                : inactiveCls;
+                ? "px-2.5 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                : baseCls;
             tabView3DBtn.className = tab === '3d'
-                ? "px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-                : inactiveCls;
+                ? "px-2.5 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/35 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                : baseCls;
         }
 
+        tabNeedsBtn.addEventListener('click', () => switchDrawerTab('needs'));
         tabLayerBtn.addEventListener('click', () => switchDrawerTab('layers'));
         tabInspectorBtn.addEventListener('click', () => switchDrawerTab('inspector'));
         tabView3DBtn.addEventListener('click', () => switchDrawerTab('3d'));
